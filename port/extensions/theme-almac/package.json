@@ -1,0 +1,72 @@
+{
+	"name": "theme-almac",
+	"displayName": "Almac Themes",
+	"description": "The Almac pixel skins (Classic, Pastel, Midnight, Horror, Gaming, Game Boy, Terminal, Synthwave) as color themes.",
+	"version": "1.0.0",
+	"publisher": "rscode",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.148.0"
+	},
+	"categories": [
+		"Themes"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"id": "Almac Classic",
+				"label": "Almac Classic",
+				"uiTheme": "vs",
+				"path": "./themes/almac-classic-color-theme.json"
+			},
+			{
+				"id": "Almac Classic Dark",
+				"label": "Almac Classic Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/almac-classic-dark-color-theme.json"
+			},
+			{
+				"id": "Almac Pastel",
+				"label": "Almac Pastel",
+				"uiTheme": "vs",
+				"path": "./themes/almac-pastel-color-theme.json"
+			},
+			{
+				"id": "Almac Midnight",
+				"label": "Almac Midnight",
+				"uiTheme": "vs-dark",
+				"path": "./themes/almac-midnight-color-theme.json"
+			},
+			{
+				"id": "Almac Horror",
+				"label": "Almac Horror",
+				"uiTheme": "vs-dark",
+				"path": "./themes/almac-horror-color-theme.json"
+			},
+			{
+				"id": "Almac Gaming",
+				"label": "Almac Gaming",
+				"uiTheme": "vs-dark",
+				"path": "./themes/almac-gaming-color-theme.json"
+			},
+			{
+				"id": "Almac Game Boy",
+				"label": "Almac Game Boy",
+				"uiTheme": "vs",
+				"path": "./themes/almac-gameboy-color-theme.json"
+			},
+			{
+				"id": "Almac Terminal",
+				"label": "Almac Terminal",
+				"uiTheme": "vs-dark",
+				"path": "./themes/almac-terminal-color-theme.json"
+			},
+			{
+				"id": "Almac Synthwave",
+				"label": "Almac Synthwave",
+				"uiTheme": "vs-dark",
+				"path": "./themes/almac-synthwave-color-theme.json"
+			}
+		]
+	}
+}
