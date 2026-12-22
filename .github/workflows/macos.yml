@@ -9,6 +9,10 @@ on:
         description: Build Insiders on main (tags determine the channel automatically)
         type: boolean
         default: false
+      unsigned:
+        description: Publish an ad-hoc signed release without Apple signing credentials (users allow it once in Gatekeeper)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,13 +43,32 @@ jobs:
             cargo build --release -p app --locked
           fi
       - name: Stage app without signing credentials
+        if: ${{ !inputs.unsigned }}
         env:
           REF: ${{ github.workspace }}/upstream
           ARCH: ${{ matrix.arch }}
           PRERELEASE: ${{ ((github.ref_type == 'tag' && endsWith(github.ref, '-insider')) || (github.ref_type != 'tag' && inputs.prerelease)) && '1' || '' }}
           STAGE_MACOS: '1'
         run: port/tools/macos/package-app
+      - name: Package ad-hoc signed app
+        if: ${{ inputs.unsigned }}
+        env:
+          REF: ${{ github.workspace }}/upstream
+          ARCH: ${{ matrix.arch }}
+          PRERELEASE: ${{ inputs.prerelease && '1' || '' }}
+        # Gatekeeper rejects an ad-hoc signature, so package-app exits non-zero; the zip exists only once codesign --verify passed.
+        run: |
+          port/tools/macos/package-app || true
+          ls native/target/AlmacCode-*-darwin-${{ matrix.arch }}.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ inputs.unsigned }}
+        with:
+          name: adhoc-darwin-${{ matrix.arch }}
+          path: native/target/AlmacCode-*-darwin-${{ matrix.arch }}.zip
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !inputs.unsigned }}
         with:
           name: unsigned-darwin-${{ matrix.arch }}
           retention-days: 1
@@ -53,8 +76,31 @@ jobs:
           path: native/target/Almac Code.app.zip
           if-no-files-found: error
 
+  publish-unsigned:
+    needs: build
+    if: ${{ inputs.unsigned }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: adhoc-darwin-*
+          path: release
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ inputs.prerelease && '--prerelease' || '' }}
+        run: |
+          arm=(release/AlmacCode-*-darwin-arm64.zip)
+          version=$(basename "${arm[0]}" -darwin-arm64.zip); version=${version#AlmacCode-}
+          notes='Not signed by Apple yet. Unzip, move Almac Code to Applications, then run once: xattr -dr com.apple.quarantine "/Applications/Almac Code.app" (or right-click › Open). darwin-arm64 is for Apple silicon, darwin-x64 for Intel Macs.'
+          gh release create "v$version" release/*.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Almac Code $version" --notes "$notes" $PRERELEASE
+
   sign:
     needs: build
+    if: ${{ !inputs.unsigned }}
     runs-on: macos-26
     environment: macos-signing
     timeout-minutes: 120
