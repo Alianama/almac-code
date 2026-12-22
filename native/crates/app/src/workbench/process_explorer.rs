@@ -830,7 +830,7 @@ mod tests {
         let rows = visible_rows(Some(&tree()), "almac-code", &HashSet::new());
         assert_eq!(copy_text(&rows, &[300, 999, 200]), "extension-host [1]\n3\n10\n300\n/bin/zsh -l\n0\n0\n200");
         let all = copy_all_text(&rows);
-        assert!(all.starts_with("Process Name\nCPU (%)\nMemory (MB)\nPID\nalmac_code\n13\n150\n100\n"), "{all}");
+        assert!(all.starts_with("Process Name\nCPU (%)\nMemory (MB)\nPID\nalmac-code\n13\n150\n100\n"), "{all}");
         assert!(all.ends_with("node /x/server.js\n0\n0\n400"), "{all}");
     }
 

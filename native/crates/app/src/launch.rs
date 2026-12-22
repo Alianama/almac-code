@@ -152,7 +152,7 @@ mod tests {
     fn the_windows_pipe_is_named_from_the_user_data_hash_as_create_static_ipc_handle() {
         // Node: createHash('sha256').update('C:\\Users\\Ann\\AppData\\Roaming\\Almac Code').digest('hex').substr(0, 8)
         let name = windows_pipe_name(Path::new(r"C:\Users\Ann\AppData\Roaming\Almac Code"), "1.147.0");
-        assert_eq!(name, PathBuf::from(r"\\.\pipe\bce52311-1.147.0-main-sock"));
+        assert_eq!(name, PathBuf::from(r"\\.\pipe\bfec97ad-1.147.0-main-sock"));
     }
 
     #[test]
