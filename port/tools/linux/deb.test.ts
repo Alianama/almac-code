@@ -82,7 +82,7 @@ test.skipIf(skip)('the files sit where VS Code\'s package puts them, owned by ro
 		'./usr/share/mime/packages/almac-code-workspace.xml',
 		'./usr/share/pixmaps/almac-code.png',
 		'./usr/share/bash-completion/completions/almac-code',
-		'./usr/share/zsh/vendor-completions/_almac_code',
+		'./usr/share/zsh/vendor-completions/_almac-code',
 	]) {
 		expect(listing).toContain(` ${path}\n`);
 	}
@@ -94,7 +94,7 @@ test.skipIf(skip)('the files sit where VS Code\'s package puts them, owned by ro
 	expect(read('usr/share/applications/com.alianama.almac-code.desktop')).toContain('MimeType=inode/directory;application/x-almac-code-workspace;\n');
 	expect(read('usr/share/applications/com.alianama.almac-code.UrlHandler.desktop')).toContain('Exec=/usr/share/almac-code/almac-code --open-url %U\n');
 	expect(read('usr/share/applications/com.alianama.almac-code.UrlHandler.desktop')).toContain('MimeType=x-scheme-handler/almac-code;\n');
-	expect(read('usr/share/bash-completion/completions/almac-code')).toBe('complete -F _almac_code almac-code\n');
+	expect(read('usr/share/bash-completion/completions/almac-code')).toBe('complete -F _almac-code almac-code\n');
 	expect(read('usr/share/appdata/com.alianama.almac-code.appdata.xml')).toContain('<id>com.alianama.almac-code.desktop</id>');
 });
 

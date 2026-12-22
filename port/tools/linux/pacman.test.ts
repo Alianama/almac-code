@@ -75,7 +75,7 @@ test.skipIf(skip)('the files sit where VS Code\'s package puts them, owned by ro
 		'usr/share/mime/packages/almac-code-workspace.xml',
 		'usr/share/pixmaps/almac-code.png',
 		'usr/share/bash-completion/completions/almac-code',
-		'usr/share/zsh/site-functions/_almac_code',
+		'usr/share/zsh/site-functions/_almac-code',
 	]) {
 		expect(paths).toContain(path);
 	}
