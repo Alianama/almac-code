@@ -662,7 +662,7 @@ fn static_registry_updates_wait_for_startup_but_a_manual_check_does_not(cx: &mut
         let source = workbench.stores.get("themes").unwrap().publisher_authority().unwrap();
         let installed = vec![
             exthost::scan::ScannedExtension { id: "redhat.toml".into(), location: fixture.dir.join("toml"), description: json!({"name":"toml","publisher":"redhat","version":"99.0.0","store":"open-vsx"}).into() },
-            exthost::scan::ScannedExtension { id: "rscode.theme".into(), location: fixture.dir.join("theme"), description: json!({"name":"theme","publisher":"almac-code","version":"1.0.0","store":"themes","registrySource":source}).into() },
+            exthost::scan::ScannedExtension { id: "rscode.theme".into(), location: fixture.dir.join("theme"), description: json!({"name":"theme","publisher":"rscode","version":"1.0.0","store":"themes","registrySource":source}).into() },
         ];
         workbench.set_installed_extensions(installed, user, Vec::new(), cx);
     });
@@ -782,5 +782,5 @@ fn an_eager_extension_does_not_probe_a_static_store_for_missing_dependencies_at_
     cx.executor().advance_clock(super::super::extensions_view::REGISTRY_DELAY);
     cx.run_until_parked();
     assert_eq!(requests.load(Ordering::Relaxed), 1);
-    assert!(workbench.read_with(cx, |workbench, _| workbench.notifications.model.items.iter().any(|item| item.message.raw.contains("Almac Code Themes"))));
+    assert!(workbench.read_with(cx, |workbench, _| workbench.notifications.model.items.iter().any(|item| item.message.raw.contains("RSCode Themes"))));
 }
