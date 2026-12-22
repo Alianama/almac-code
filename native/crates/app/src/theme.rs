@@ -1992,7 +1992,7 @@ mod tests {
     /// colorThemeData.ts `_loadSyntaxTokens`: a JSON theme's `tokenColors` path and a theme that is a .tmTheme file.
     #[test]
     fn tm_theme_settings_give_token_rules_and_editor_colors() {
-        let folder = std::env::temp_dir().join(format!("rscode-tm-theme-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("almac-code-tm-theme-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(folder.join("themes")).unwrap();
         let themes = r#"[{ "id": "Json", "label": "Json", "uiTheme": "vs-dark", "path": "./themes/json.json" }, { "id": "Tm", "label": "Tm", "uiTheme": "vs-dark", "path": "./themes/plain.tmTheme" }]"#;
@@ -2559,7 +2559,7 @@ mod tests {
                 "error.cannotload": "Probleme beim Laden der tmTheme-Datei {0}: {1}",
             },
         }));
-        let folder = std::env::temp_dir().join(format!("rscode-theme-errors-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("almac-code-theme-errors-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(folder.join("themes")).unwrap();
         let themes = r#"[{ "id": "Bad", "label": "Bad", "uiTheme": "vs-dark", "path": "./themes/bad.json" }, { "id": "BadPlist", "label": "BadPlist", "uiTheme": "vs-dark", "path": "./themes/plain.tmTheme" }, { "id": "BadXml", "label": "BadXml", "uiTheme": "vs-dark", "path": "./themes/broken.tmTheme" }, { "id": "Missing", "label": "Missing", "uiTheme": "vs-dark", "path": "./themes/missing.json" }]"#;

@@ -2,9 +2,9 @@ id = "fixture-first"
 name = "Fixture First"
 version = "0.1.0"
 schema_version = 1
-authors = ["RSCode"]
+authors = ["Almac Code"]
 description = "A Zed extension on API 0.0.1."
-repository = "https://github.com/rokartur/rscode"
+repository = "https://github.com/Alianama/almac-code"
 
 [language_servers.first-ls]
 name = "First Server"

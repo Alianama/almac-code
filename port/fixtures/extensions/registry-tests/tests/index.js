@@ -13,9 +13,9 @@ exports.run = async () => {
         }
         const settings = vscode.workspace.getConfiguration('workbench');
         if (phase === 'offline') {
-            await settings.update('colorTheme', 'RSCode Graphite', vscode.ConfigurationTarget.Global);
+            await settings.update('colorTheme', 'Almac Code Graphite', vscode.ConfigurationTarget.Global);
         } else {
-            assert.equal(settings.get('colorTheme'), 'RSCode Graphite');
+            assert.equal(settings.get('colorTheme'), 'Almac Code Graphite');
         }
         console.log('ok registry ' + phase);
         return;
@@ -36,9 +36,9 @@ exports.run = async () => {
     assert.ok(theme && !theme.isActive);
     const settings = vscode.workspace.getConfiguration('workbench');
     if (phase === 'installed') {
-        await settings.update('colorTheme', 'RSCode Graphite', vscode.ConfigurationTarget.Global);
+        await settings.update('colorTheme', 'Almac Code Graphite', vscode.ConfigurationTarget.Global);
     } else {
-        assert.equal(settings.get('colorTheme'), 'RSCode Graphite');
+        assert.equal(settings.get('colorTheme'), 'Almac Code Graphite');
     }
     console.log('ok registry ' + phase);
 };

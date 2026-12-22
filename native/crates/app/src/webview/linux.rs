@@ -962,7 +962,7 @@ impl Native {
         });
         proxy.start();
         let mut settings = NetworkProxySettings::new(None, &[]);
-        settings.add_proxy_for_scheme("https", &format!("http://rscode:{proxy_token}@127.0.0.1:{port}"));
+        settings.add_proxy_for_scheme("https", &format!("http://almac-code:{proxy_token}@127.0.0.1:{port}"));
         context.website_data_manager().expect("a context has a data manager").set_network_proxy_settings(NetworkProxyMode::Custom, Some(&mut settings));
         let host_resources = resources.clone();
         context.register_uri_scheme(HOST_SCHEME, move |request| {
@@ -1090,7 +1090,7 @@ fn load_with_http_rules(view: &webkit2gtk::WebView, content: &UserContentManager
         }
         view.load_uri(&url);
     }
-    let path = glib::user_cache_dir().join("rscode").join("webview-content-filters");
+    let path = glib::user_cache_dir().join("almac-code").join("webview-content-filters");
     let rules = glib::Bytes::from_static(HTTP_LOOPBACK_ONLY_RULES.as_bytes());
     let data = Box::into_raw(Box::new((view.clone(), content.clone(), url)));
     // SAFETY: webkit_user_content_filter_store_save (WebKitGTK 2.24+) holds the store until `saved` runs.
@@ -1189,7 +1189,7 @@ fn proxy_credentials() -> (String, String) {
     let mut bytes = [0u8; 16];
     getrandom::fill(&mut bytes).expect("the OS random source is readable");
     let token = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(bytes);
-    let header = format!("Basic {}", base64::engine::general_purpose::STANDARD.encode(format!("rscode:{token}")));
+    let header = format!("Basic {}", base64::engine::general_purpose::STANDARD.encode(format!("almac-code:{token}")));
     (token, header)
 }
 
@@ -1235,7 +1235,7 @@ async fn serve(connection: gio::SocketConnection, state: Rc<ProxyState>) {
         ProxyAuth::Challenge => {
             let _ = output
                 .write_all_future(
-                    b"HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm=\"rscode\"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                    b"HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm=\"almac-code\"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
                     glib::Priority::DEFAULT,
                 )
                 .await;

@@ -12,7 +12,7 @@ import sys
 import tempfile
 import urllib.request
 
-BASE = "https://rscode.app/registry"
+BASE = "https://almac-code.app/registry"
 GENERATOR = ["uv", "run", "--locked", "--script", "port/tools/extensions/registry.py"]
 
 
@@ -39,7 +39,7 @@ def build(output, base, author, selected):
             owners = json.loads(git("show", f"{base}:registry/owners.json"))
         else:
             # Bootstrap the first registry PR with only the repository owner.
-            owners = {"rscode": ["rokartur"]}
+            owners = {"almac-code": ["rokartur"]}
         changes = git("diff", "--name-only", "-z", base, "HEAD", "--", "extensions/")
         names = sorted({Path(os.fsdecode(p)).parts[1] for p in changes.split(b"\0") if p})
     else:
@@ -69,7 +69,7 @@ def build(output, base, author, selected):
 
 
 def sign(stage, revision, files, withdrawal, key):
-    args = [*GENERATOR, "sign", stage, "rscode", BASE, str(revision), *files]
+    args = [*GENERATOR, "sign", stage, "almac-code", BASE, str(revision), *files]
     if any(withdrawal):
         if files or not all(s.strip() for s in withdrawal):
             raise ValueError("withdrawal requires ID, version and reason only")
@@ -165,7 +165,7 @@ class Releases:
 
 
 def verified(index, pin):
-    return json.loads(subprocess.check_output([*GENERATOR, "verify-index", index, "rscode", pin]))
+    return json.loads(subprocess.check_output([*GENERATOR, "verify-index", index, "almac-code", pin]))
 
 
 def restore(archive, stage, live, pin, minimum):

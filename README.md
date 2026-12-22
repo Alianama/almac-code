@@ -1,51 +1,38 @@
-<h1 align="center">
-  <img src="port/assets/readme-banner.png" alt="RSCode — Visual Studio Code, rebuilt in Rust" width="100%">
-</h1>
+<p align="center">
+  <img src="port/assets/icon.png" alt="" width="128" height="128">
+</p>
+
+<h1 align="center">Almac Code</h1>
+
+<p align="center">
+  Visual Studio Code, rebuilt in Rust, with an Almac look
+</p>
 
 <p align="center">
   <a href="#download"><b>Download</b></a>
   &nbsp;·&nbsp;
-  <a href="#benchmark">Benchmark</a>
+  <a href="#whats-different">What's different</a>
+  &nbsp;·&nbsp;
+  <a href="#performance">Performance</a>
   &nbsp;·&nbsp;
   <a href="#coverage">Coverage</a>
   &nbsp;·&nbsp;
-  <a href="#translation">Translation</a>
-  &nbsp;·&nbsp;
-  <a href="#cost"><b>Cost</b></a>
-  &nbsp;·&nbsp;
   <a href="#build">Build</a>
-  &nbsp;·&nbsp;
-  <a href="#sponsor-rscode"><b>Sponsor RSCode</b></a>
 </p>
 
-<p align="center">
-  Use your VS Code settings, shortcuts and extensions on macOS, Linux and Windows.
-</p>
+VS Code 1.151.0 rebuilt as a native app in Rust on [GPUI](https://www.gpui.rs). The workbench, editor and services are Rust; extensions run unchanged in VS Code's own extension host, on Bun, and come from Open VSX. Same keyboard, mouse, settings and extension API as VS Code. VS Code itself is a plain checkout of its release tag that the build reads and never edits.
 
-## Benchmark
+Almac Code is the editor of the Almac family ([Almac Browruster](https://github.com/Alianama/almac-browruster)) and the successor of [Almac Coderuster](https://github.com/Alianama/almac-coderuster). It is built on [RSCode](https://github.com/rokartur/rscode) by Artur Rok, and installs RSCode's extensions unchanged.
 
-[Compare RSCode with VS Code and Zed in the latest release notes](https://github.com/rokartur/rscode/releases/latest).
+## What's different
 
-![RSCode editing its own Rust source in the Dark Modern theme](port/assets/readme-editor.png)
+- **Almac themes:** the nine Almac pixel skins as color themes (Preferences: Color Theme): Almac Classic, Classic Dark, Pastel, Midnight, Horror, Gaming, Game Boy, Terminal and Synthwave.
+- **Almac branding:** its own name, icon, settings folder (`~/.almac-code`), URL scheme (`almac-code://`) and update feed, so it installs next to VS Code and RSCode without sharing their settings.
+- Coming from Almac Coderuster: a live view of what Claude Code reads, edits and runs, a Cloud & IaC panel, and built-in Excel, Word and draw.io editors.
 
-## Sponsor RSCode
+## Performance
 
-Does your team use RSCode or build extensions for VS Code? [Sponsor RSCode on GitHub](https://github.com/sponsors/rokartur) to help test extensions, catch performance regressions and ship releases for macOS, Linux and Windows.
-
-GitHub recorded over 27,000 downloads of [RSCode 1.151.0.4 packages](https://github.com/rokartur/rscode/releases/tag/v1.151.0.4), including updates. You can follow the work in the [compatibility ledger](port/ledger.md) and [release notes](https://github.com/rokartur/rscode/releases/latest).
-
-[Compare monthly sponsorships](https://rscode.app/sponsors/) · [Individual ($10)](https://github.com/sponsors/rokartur/sponsorships?tier_id=186546) supports testing and packaging. [Team ($100)](https://github.com/sponsors/rokartur/sponsorships?tier_id=700038) includes a linked team name here. [Company ($500)](https://github.com/sponsors/rokartur/sponsorships?tier_id=700039) includes a linked logo here.
-
-[Contact me on LinkedIn](https://linkedin.com/in/rokartur/en) to discuss a sponsorship or share your company URL and logo.
-
-### CodeRabbit Review Sponsor
-
-<a href="https://www.coderabbit.ai/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="port/assets/coderabbit-reverse-white.svg">
-    <img src="port/assets/coderabbit-primary-black.svg" alt="CodeRabbit" width="220">
-  </picture>
-</a>
+RSCode, the base of Almac Code, opens the VS Code source in about half a second and peaks at a fraction of VS Code's memory; the method, raw samples and tool are in [port/results/benchmark.md](port/results/benchmark.md) and `port/tools/perf/bench`. These are RSCode's own measurements: Almac Code has not been benchmarked on its own yet.
 
 ## Coverage
 
@@ -141,114 +128,13 @@ The [offline inventory](port/tools/translation/readme-translation.ts) compares t
 </details>
 <!-- translation:end -->
 
-## Cost
-
-The estimate uses [OpenRouter token prices](https://openrouter.ai/api/v1/models) for calls logged by Claude Code, Codex and Antigravity. It excludes subscriptions. Some days have incomplete logs, and early figures are rounded.
-
-![Estimated cost of $11,251 across 159,058 calls in 2,349 sessions. Claude Opus 5.5 accounted for about 90%. Cache reads cost $3,973 versus $80,427 at full input prices.](port/assets/cost.svg)
-
 ## Download
 
-**[Download the latest release](https://github.com/rokartur/rscode/releases/latest)** · [All releases and Insiders](https://github.com/rokartur/rscode/releases)
-
-> [!WARNING]
-> Only download RSCode from [GitHub Releases](https://github.com/rokartur/rscode/releases) or [rscode.app](https://rscode.app). Avoid `rscode.dev` and `rscode.org`. Neither domain is affiliated with this project.
-
-### Install from the terminal
-
-The [interactive installer](site/install.py) detects your operating system and CPU (x64 or ARM64). It requires curl and Python 3.10+.
-
-**macOS and Linux**
-
-```sh
-curl -fsSL https://rscode.app/install | python3 -I -
-```
-
-On Linux, the installer supports APT on Debian 13+ and Ubuntu 24.04+, DNF on Fedora, and AppImage without Nix.
-
-**Windows PowerShell**
-
-```powershell
-curl.exe -fsSL https://rscode.app/install | py -3 -I -
-```
-
-The installer shows download progress and checks direct downloads against the SHA-256 digest on GitHub Releases. Set `NO_COLOR=1` to disable terminal colors.
-
-| System | Installation |
-| --- | --- |
-| macOS | Uses Homebrew when available. Otherwise, verifies the app signature and moves RSCode into Applications. |
-| Windows | Checks WinGet for the exact package, then tries Scoop. If neither is available, saves User Setup in Downloads for you to run. |
-| Linux | Uses APT on Debian 13+ and Ubuntu 24.04+, DNF on Fedora and Nix on NixOS. On other distributions, choose AppImage, DEB, RPM, Flatpak, Snap or Nix. |
-
-<details>
-<summary>Install directly with a package manager</summary>
-
-**macOS · [Homebrew](https://formulae.brew.sh/cask/rscode)**
-
-```sh
-brew install --cask rscode
-```
-
-**Windows · [Scoop](https://scoop.sh/)**
-
-```powershell
-scoop bucket add extras
-scoop install extras/rscode
-```
-
-**Linux · Run with [Nix](flake.nix)**
-
-```sh
-nix run github:rokartur/rscode
-```
-
-</details>
-
-<details>
-<summary><b>Linux</b> · Manual installation and other packages</summary>
-
-Download the package for your architecture. In the download directory, run the matching command with your filename in place of the x64 example. Both installers resolve dependencies and add `rscode` to your PATH.
-
-**Debian 13 / Ubuntu 24.04 or newer**
-
-```sh
-sudo apt install ./RSCode-1.151.0.1-linux-x64.deb
-```
-
-**Fedora**
-
-```sh
-sudo dnf install ./RSCode-1.151.0.1-linux-x64.rpm
-```
-
-For AppImage and `.tar.gz`, install WebKitGTK 4.1, GTK 3 and OpenSSL 3 first.
-
-```sh
-# Debian / Ubuntu
-sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0t64 libssl3t64
-```
-
-```sh
-# Fedora
-sudo dnf install webkit2gtk4.1 gtk3 'libssl.so.3()(64bit)'
-```
-
-Linux webviews require X11. The preview has no built-in updater. See [Flatpak and Snap installation](docs/packaging.md#flatpak-and-snap-previews) or use `packages.<system>.default` from the [flake](flake.nix) with NixOS or Home Manager.
-
-</details>
-
-<details>
-<summary><b>Windows and macOS</b> · Updates and signature checks</summary>
-
-The macOS app and Windows User Setup update automatically. User Setup also adds `rscode` to your PATH. The portable Windows ZIP links to the latest download.
-
-The Windows release workflow signs the installer and `rscode.exe` in both packages. Earlier builds are unsigned. SmartScreen may warn about a new release. [Verify a Windows download](SECURITY.md#verify-a-windows-download).
-
-</details>
+macOS builds are on [GitHub Releases](https://github.com/Alianama/almac-code/releases). They are not signed by Apple yet: after unzipping, allow the app once with `xattr -dr com.apple.quarantine "/Applications/Almac Code.app"`, or right-click › Open.
 
 ## Build
 
-RSCode implements the VS Code 1.151.0 workbench, editor and services in Rust with [GPUI](https://www.gpui.rs). Extensions run unchanged in VS Code’s extension host on Bun. The default gallery is Open VSX, and you can add other galleries as stores.
+Almac Code implements the VS Code 1.151.0 workbench, editor and services in Rust with [GPUI](https://www.gpui.rs). Extensions run unchanged in VS Code’s extension host on Bun. The default gallery is Open VSX, and you can add other galleries as stores.
 
 This repository contains the port. The build reads the original VS Code source from a separate checkout.
 
@@ -260,7 +146,7 @@ git clone --branch 1.151.0 --depth 1 https://github.com/microsoft/vscode upstrea
 cargo install cargo-gc --version 0.2.0 --locked
 bun port/tools/build/build-exthost
 (cd native && cargo gc build --release -p app)
-native/target/release/rscode
+native/target/release/almac-code
 ```
 
 [CI](.github/workflows/ci.yml) runs the ledger, README coverage and license checks, and `cargo test --workspace` on macOS arm64 and Linux x64 and arm64, on every push to main and pull request. Windows runs by hand in [windows.yml](.github/workflows/windows.yml) while it is paused.
@@ -269,13 +155,6 @@ native/target/release/rscode
 
 ## License
 
-[Apache-2.0](LICENSE.txt): the port by Artur Rok, derived from VS Code by Microsoft, whose MIT notice [NOTICE.txt](NOTICE.txt) keeps. Third-party notices: VS Code's `ThirdPartyNotices.txt` in `upstream/`, which the packaged app ships with the licenses of the packages it adds.
+[Apache-2.0](LICENSE.txt). Almac Code by Alianama, based on RSCode by Artur Rok, derived from VS Code by Microsoft, whose MIT notice [NOTICE.txt](NOTICE.txt) keeps. The Almac themes are MIT. Third-party notices: VS Code's `ThirdPartyNotices.txt` in `upstream/`, which the packaged app ships with the licenses of the packages it adds.
 
-<sub>Not affiliated with Microsoft. Visual Studio Code is a trademark of Microsoft.</sub>
-
-<a href="https://www.star-history.com/?repos=rokartur%2Frscode&amp;type=date&amp;legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=rokartur/rscode&amp;type=date&amp;legend=top-left&amp;theme=dark">
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=rokartur/rscode&amp;type=date&amp;legend=top-left">
-  </picture>
-</a>
+<sub>Not affiliated with Microsoft or with RSCode. Visual Studio Code is a trademark of Microsoft.</sub>

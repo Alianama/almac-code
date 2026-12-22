@@ -121,7 +121,7 @@ impl Workbench {
                 continue;
             }
             let Some(key) = recommendations::pending_product_tip(&self.profile_storage.lock().unwrap(), &source, &id) else { continue };
-            let mut notification = Notification::new(Severity::Info, format!("RSCode recommends the '{id}' extension from '{source}'."));
+            let mut notification = Notification::new(Severity::Info, format!("Almac Code recommends the '{id}' extension from '{source}'."));
             notification.sticky = true;
             notification.primary = vec![Action {
                 id: "workbench.notification.choice.0".into(),
@@ -331,7 +331,7 @@ impl Workbench {
     }
 }
 
-/// The folder's extensions.json whose `recommendations` count (`.rscode/` wins per key), else where a new one goes.
+/// The folder's extensions.json whose `recommendations` count (`.almac-code/` wins per key), else where a new one goes.
 fn folder_extensions_file(folder: &Path) -> PathBuf {
     let has_recommendations = |file: &PathBuf| recommendations::read_json(file).is_some_and(|value| value.get("recommendations").is_some());
     let mut files = config::service::FOLDER_CONFIG_DIRS.iter().rev().map(|dir| folder.join(dir).join("extensions.json"));

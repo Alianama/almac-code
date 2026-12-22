@@ -11,7 +11,7 @@ if (target !== 'system' && target !== 'user') throw new Error('Expected user or 
 const arch = process.env.SIGNING_ARCH ?? (process.arch === 'arm64' ? 'arm64' : 'x64');
 if (arch !== 'x64' && arch !== 'arm64') throw new Error('Expected x64 or arm64');
 const targetDir = process.env.CARGO_TARGET_DIR ?? join(process.cwd(), 'native/target');
-const source = join(targetDir, `RSCode-win32-${arch}`);
+const source = join(targetDir, `AlmacCode-win32-${arch}`);
 const out = process.env.OUT ?? targetDir;
 const productPath = join(source, 'resources/app/product.json');
 const product = JSON.parse(readFileSync(productPath, 'utf8'));
@@ -24,15 +24,17 @@ if (process.env.UPDATE_URL) {
 }
 
 const version = displayVersion(product);
+// file names carry the name without spaces (AlmacCodeUserSetup-…), as the workflows and update feeds expect
+const fileName = product.nameShort.replaceAll(' ', '');
 const rawVersion = `${product.version.split('-')[0]}.${product.release}`;
-const temp = mkdtempSync(join(tmpdir(), 'rscode-setup-'));
+const temp = mkdtempSync(join(tmpdir(), 'almac-code-setup-'));
 try {
 	const manifest = join(temp, 'product.json');
 	writeFileSync(manifest, JSON.stringify(product, null, '\t'));
-	await Bun.$`iscc -Q -DInstallTarget=${target} -DProductFile=${manifest} -DSourceDir=${source} -DOutputDir=${out} -DArch=${arch} -DVersion=${version} -DRawVersion=${rawVersion} -DNameLong=${product.nameLong} -DNameShort=${product.nameShort} -DApplicationName=${product.applicationName} -DRepoDir=${process.cwd()} -DUpstream=${vscodeSrc} port/tools/windows/code.iss`;
+	await Bun.$`iscc -Q -DInstallTarget=${target} -DProductFile=${manifest} -DSourceDir=${source} -DOutputDir=${out} -DArch=${arch} -DVersion=${version} -DRawVersion=${rawVersion} -DNameLong=${product.nameLong} -DNameShort=${product.nameShort} -DFileName=${fileName} -DApplicationName=${product.applicationName} -DRepoDir=${process.cwd()} -DUpstream=${vscodeSrc} port/tools/windows/code.iss`;
 } finally {
 	rmSync(temp, { recursive: true, force: true });
 }
 if (target === 'user' && !process.env.SIGNING_ARCH) {
-	await writeFeedEntries(join(out, `${product.nameShort}UserSetup-${arch}-${version}.exe`), product, 'win32', `${arch}-user`);
+	await writeFeedEntries(join(out, `${fileName}UserSetup-${arch}-${version}.exe`), product, 'win32', `${arch}-user`);
 }

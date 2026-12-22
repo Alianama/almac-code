@@ -50,10 +50,10 @@ afterEach(() => {
 
 test("selects only the requested package from the stable release", async () => {
   const names = [
-    "RSCode-1.151.0.3-linux-x64.AppImage.zsync",
-    "RSCode-1.151.0.3-linux-x64.AppImage",
-    "RSCode-1.151.0.3-darwin-arm64.zip",
-    "RSCodeUserSetup-x64-1.151.0.3.exe",
+    "AlmacCode-1.151.0.3-linux-x64.AppImage.zsync",
+    "AlmacCode-1.151.0.3-linux-x64.AppImage",
+    "AlmacCode-1.151.0.3-darwin-arm64.zip",
+    "AlmacCodeUserSetup-x64-1.151.0.3.exe",
   ];
   vi.stubGlobal("fetch", async () =>
     Response.json({ tag_name: "v1.151.0.3", assets: names.map((name) => ({ name })) }),

@@ -1,5 +1,5 @@
 //! The native app: the workbench, themed from the built-in theme files, over the running extension host.
-//! Usage: rscode [folder or .code-workspace file [file]] [--theme <settings id>] [--user-data-dir <dir>] [--screenshot <png>]
+//! Usage: almac-code [folder or .code-workspace file [file]] [--theme <settings id>] [--user-data-dir <dir>] [--screenshot <png>]
 //! [--screenshot-keys "<keystroke> ..."] [--screenshot-input <steps>] [--node] [--export-default-keybindings [<folder>]]
 //!   [--extensionDevelopmentPath=<dir> [--extensionTestsPath=<path>]]: the app exits with the test runner's code.
 // A GUI binary as Electron's, so a start from Explorer opens no console; cli::route_stdio_to_console finds the terminal's.
@@ -1006,7 +1006,7 @@ fn log_panics_to(main_log: PathBuf) {
 
 #[test]
 fn a_panic_is_written_to_the_main_log() {
-    let main_log = std::env::temp_dir().join(format!("rscode-panic-log-{}/main.log", std::process::id()));
+    let main_log = std::env::temp_dir().join(format!("almac-code-panic-log-{}/main.log", std::process::id()));
     let previous = std::panic::take_hook();
     log_panics_to(main_log.clone());
     let _ = std::thread::Builder::new().name("panicking".into()).spawn(|| panic!("index out of bounds")).unwrap().join();
@@ -1129,7 +1129,7 @@ fn startup_settings(user_data: &Path) -> config::model::ConfigurationModel {
 
 #[test]
 fn startup_settings_match_the_default_profile() {
-    let root = std::env::temp_dir().join(format!("rscode-startup-settings-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("almac-code-startup-settings-{}", std::process::id()));
     let user = root.join("User");
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(&user).unwrap();
@@ -1179,7 +1179,7 @@ fn restored_request(window: windows_state::WindowState) -> WindowRequest {
 
 #[test]
 fn a_finder_launch_restores_the_last_session_only_with_preserve() {
-    let user_data = std::env::temp_dir().join(format!("rscode-finder-launch-{}", std::process::id()));
+    let user_data = std::env::temp_dir().join(format!("almac-code-finder-launch-{}", std::process::id()));
     // The `fsPath` the stored folder URI reads back as: a lower-case drive letter on Windows.
     let user_data = PathBuf::from(uri::Uri::file(&user_data.to_string_lossy()).fs_path());
     let _ = std::fs::remove_dir_all(&user_data);
@@ -1308,7 +1308,9 @@ pub(crate) fn scan_system_extensions(app_root: &Path) -> anyhow::Result<Vec<Scan
 #[test]
 fn a_checkout_run_scans_the_port_extensions() {
     let ids: Vec<String> = scan_system_extensions(Path::new(env!("VSCODE_SRC"))).unwrap().into_iter().map(|extension| extension.id).collect();
-    assert!(ids.iter().any(|id| id == "rscode.apache") && ids.iter().any(|id| id == "rscode.dotenv-intellisense"), "{ids:?}");
+    for id in ["almac-code.apache", "almac-code.dotenv-intellisense", "almac-code.theme-almac"] {
+        assert!(ids.iter().any(|scanned| scanned == id), "{id} missing: {ids:?}");
+    }
 }
 
 /// `os.homedir()`: a Windows session started from Explorer has `USERPROFILE` but no `HOME`.
@@ -1322,8 +1324,8 @@ fn prepare_user_data(override_dir: Option<&str>) -> anyhow::Result<PathBuf> {
         (None, Some(portable)) => portable.join("user-data"),
         (None, None) => {
             let home = home_dir().context("HOME or USERPROFILE is not set")?;
-            // Artur: all user data lives in ~/.rscode, product.json `dataFolderName`.
-            let dir = home.join(".rscode");
+            // Artur: all user data lives in ~/.almac-code, product.json `dataFolderName`.
+            let dir = home.join(".almac-code");
             move_legacy_user_data(&home.join(".vsrustium"), &dir)?;
             dir
         }
@@ -1332,7 +1334,7 @@ fn prepare_user_data(override_dir: Option<&str>) -> anyhow::Result<PathBuf> {
     Ok(dir)
 }
 
-/// The data folder of VSRustium, the port's name before RSCode, becomes RSCode's on its first start.
+/// The data folder of VSRustium, the port's name before Almac Code, becomes Almac Code's on its first start.
 fn move_legacy_user_data(legacy: &Path, dir: &Path) -> anyhow::Result<()> {
     if dir.exists() || !legacy.is_dir() {
         return Ok(());
@@ -1341,10 +1343,10 @@ fn move_legacy_user_data(legacy: &Path, dir: &Path) -> anyhow::Result<()> {
 }
 
 #[test]
-fn the_vsrustium_data_folder_moves_once_and_never_over_rscode_data() {
-    let home = std::env::temp_dir().join(format!("rscode-legacy-data-{}", std::process::id()));
+fn the_vsrustium_data_folder_moves_once_and_never_over_almac_code_data() {
+    let home = std::env::temp_dir().join(format!("almac-code-legacy-data-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&home);
-    let (legacy, dir) = (home.join(".vsrustium"), home.join(".rscode"));
+    let (legacy, dir) = (home.join(".vsrustium"), home.join(".almac-code"));
     std::fs::create_dir_all(legacy.join("User")).unwrap();
     std::fs::write(legacy.join("User/settings.json"), "{}").unwrap();
     move_legacy_user_data(&legacy, &dir).unwrap();
