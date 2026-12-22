@@ -21,11 +21,11 @@
       packages = forAllSystems (
         pkgs: arch: hash: {
           default = pkgs.stdenv.mkDerivation {
-            pname = "rscode";
+            pname = "almac-code";
             inherit (release) version;
 
             src = pkgs.fetchurl {
-              url = "https://github.com/rokartur/rscode/releases/download/v${release.version}/RSCode-${release.version}-linux-${arch}.tar.gz";
+              url = "https://github.com/Alianama/almac-code/releases/download/v${release.version}/AlmacCode-${release.version}-linux-${arch}.tar.gz";
               inherit hash;
             };
 
@@ -65,22 +65,22 @@
             installPhase = ''
               runHook preInstall
               mkdir --parents $out/bin $out/lib
-              cp --recursive . $out/lib/rscode
-              ln --symbolic $out/lib/rscode/bin/rscode $out/bin/rscode
-              install -D --mode=644 com.rokartur.rscode.desktop --target-directory=$out/share/applications
-              install -D --mode=644 rscode.png --target-directory=$out/share/icons/hicolor/512x512/apps
+              cp --recursive . $out/lib/almac-code
+              ln --symbolic $out/lib/almac-code/bin/almac-code $out/bin/almac-code
+              install -D --mode=644 com.alianama.almac-code.desktop --target-directory=$out/share/applications
+              install -D --mode=644 almac-code.png --target-directory=$out/share/icons/hicolor/512x512/apps
               runHook postInstall
             '';
 
             postFixup = ''
-              wrapGApp $out/lib/rscode/rscode --suffix PATH : ${pkgs.lib.makeBinPath [ pkgs.curl ]}
+              wrapGApp $out/lib/almac-code/almac-code --suffix PATH : ${pkgs.lib.makeBinPath [ pkgs.curl ]}
             '';
 
             meta = {
               description = "VS Code, rebuilt in Rust";
-              homepage = "https://github.com/rokartur/rscode";
+              homepage = "https://github.com/Alianama/almac-code";
               license = pkgs.lib.licenses.asl20;
-              mainProgram = "rscode";
+              mainProgram = "almac-code";
               platforms = builtins.attrNames archs;
               sourceProvenance = [ pkgs.lib.sourceTypes.binaryNativeCode ];
             };

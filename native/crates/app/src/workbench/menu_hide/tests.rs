@@ -52,7 +52,7 @@ fn a_toolbar_does_not_wait_for_the_profile_storage(cx: &mut TestAppContext) {
 /// profile hides and resets (storage.ts `onDidChangeValue`).
 #[gpui::test]
 fn a_window_follows_the_items_another_window_hides(cx: &mut TestAppContext) {
-    let dir = std::env::temp_dir().join(format!("rscode-hidden-other-window-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("almac-code-hidden-other-window-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("state.vscdb");

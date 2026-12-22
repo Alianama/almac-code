@@ -1,4 +1,4 @@
-; RSCode's user and system installers, from upstream build/win32/code.iss.
+; Almac Code's user and system installers, from upstream build/win32/code.iss.
 ; Built by port/tools/windows/user-setup for one packaged architecture.
 #if InstallTarget == "system"
   #define SetupName "SystemSetup"
@@ -19,13 +19,13 @@ AppId={#AppId}
 AppName={#NameLong}
 AppVerName={#NameLong} {#Version}
 AppPublisher={#NameLong}
-AppPublisherURL=https://github.com/rokartur/rscode
-AppSupportURL=https://github.com/rokartur/rscode/issues
-AppUpdatesURL=https://github.com/rokartur/rscode/releases
+AppPublisherURL=https://github.com/Alianama/almac-code
+AppSupportURL=https://github.com/Alianama/almac-code/issues
+AppUpdatesURL=https://github.com/Alianama/almac-code/releases
 DefaultGroupName={#NameLong}
 AllowNoIcons=yes
 OutputDir={#OutputDir}
-OutputBaseFilename={#NameShort}{#SetupName}-{#Arch}-{#Version}
+OutputBaseFilename={#FileName}{#SetupName}-{#Arch}-{#Version}
 Compression=lzma2
 SolidCompression=yes
 SetupIconFile={#RepoDir}\port\AppIcon.ico
@@ -118,7 +118,7 @@ begin
   if FileSize(Manifest, Size) and (Size <= 65536) then
     if LoadStringFromFile(Manifest, Product) and
       (Pos(#10#9 + '"target": "{#InstallTarget}"', Product) > 0) then exit;
-  Result := 'Choose a separate folder. This folder already contains a different or unrecognized RSCode installation.';
+  Result := 'Choose a separate folder. This folder already contains a different or unrecognized Almac Code installation.';
 end;
 
 #if InstallTarget == "system"

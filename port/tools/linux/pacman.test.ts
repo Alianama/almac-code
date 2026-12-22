@@ -17,7 +17,7 @@ function build(product: Record<string, unknown> | null = stable, umask?: string)
 	const dir = mkdtempSync(join(tmpdir(), 'pacman-test-'));
 	dirs.push(dir);
 	const src = join(dir, 'vscode');
-	const folder = join(dir, 'RSCode-linux-x64');
+	const folder = join(dir, 'AlmacCode-linux-x64');
 	fakeVscodeSrc(src);
 	fakeFolder(folder, product);
 	if (umask) {
@@ -35,7 +35,7 @@ test.skipIf(skip)('PKGINFO names the package, its version, arch and dependencies
 	const { code, pkginfo } = build();
 	expect(code).toBe(0);
 	const info = pkginfo();
-	expect(info).toContain('pkgname = rscode\n');
+	expect(info).toContain('pkgname = almac-code\n');
 	expect(info).toMatch(/^pkgver = 1\.150\.0\.1-\d+$/m);
 	expect(info).toContain(`arch = ${pacmanArch}\n`);
 	expect(info).toContain('license = Apache-2.0\n');
@@ -66,20 +66,20 @@ test.skipIf(skip)('the files sit where VS Code\'s package puts them, owned by ro
 	}
 	const paths = lines.map(line => line.replace(/^(\S+\s+){5}/, ''));
 	for (const path of [
-		'usr/share/rscode/rscode',
-		'usr/share/rscode/bin/rscode',
-		'usr/share/rscode/resources/app/product.json',
-		'usr/share/applications/com.rokartur.rscode.desktop',
-		'usr/share/applications/com.rokartur.rscode.UrlHandler.desktop',
-		'usr/share/appdata/com.rokartur.rscode.appdata.xml',
-		'usr/share/mime/packages/rscode-workspace.xml',
-		'usr/share/pixmaps/rscode.png',
-		'usr/share/bash-completion/completions/rscode',
-		'usr/share/zsh/site-functions/_rscode',
+		'usr/share/almac-code/almac-code',
+		'usr/share/almac-code/bin/almac-code',
+		'usr/share/almac-code/resources/app/product.json',
+		'usr/share/applications/com.alianama.almac-code.desktop',
+		'usr/share/applications/com.alianama.almac-code.UrlHandler.desktop',
+		'usr/share/appdata/com.alianama.almac-code.appdata.xml',
+		'usr/share/mime/packages/almac-code-workspace.xml',
+		'usr/share/pixmaps/almac-code.png',
+		'usr/share/bash-completion/completions/almac-code',
+		'usr/share/zsh/site-functions/_almac_code',
 	]) {
 		expect(paths).toContain(path);
 	}
-	expect(paths).toContain('usr/bin/rscode -> /usr/share/rscode/bin/rscode');
+	expect(paths).toContain('usr/bin/almac-code -> /usr/share/almac-code/bin/almac-code');
 });
 
 test.skipIf(skip || !Bun.which('pacman'))('pacman reads the built .pacman package metadata and file list', () => {
@@ -87,10 +87,10 @@ test.skipIf(skip || !Bun.which('pacman'))('pacman reads the built .pacman packag
 	expect(code).toBe(0);
 	const info = Bun.spawnSync(['pacman', '-Qpi', pkg]);
 	expect(info.exitCode).toBe(0);
-	expect(info.stdout.toString()).toContain('rscode');
+	expect(info.stdout.toString()).toContain('almac-code');
 	const files = Bun.spawnSync(['pacman', '-Qpl', pkg]);
 	expect(files.exitCode).toBe(0);
-	expect(files.stdout.toString()).toContain('rscode /usr/bin/rscode');
+	expect(files.stdout.toString()).toContain('almac-code /usr/bin/almac-code');
 });
 
 test.skipIf(skip)('a folder without resources/app/product.json fails', () => {
@@ -106,5 +106,5 @@ test.skipIf(skip)('a folder made under a umask of 077 still installs folders 075
 	for (const line of lines.filter(line => line.startsWith('d'))) {
 		expect(line.split(/\s+/)[0]).toBe('drwxr-xr-x');
 	}
-	expect(lines.some(line => line.startsWith('-rw-r--r--') && line.endsWith(' usr/share/rscode/resources/app/product.json'))).toBe(true);
+	expect(lines.some(line => line.startsWith('-rw-r--r--') && line.endsWith(' usr/share/almac-code/resources/app/product.json'))).toBe(true);
 });

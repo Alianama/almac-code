@@ -1,3 +1,8 @@
+Almac Code
+Copyright (c) 2026 - present Alianama
+
+Almac Code is based on RSCode, under the Apache License 2.0 below.
+
 RSCode
 Copyright (c) 2026 - present Artur Rok
 

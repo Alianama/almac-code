@@ -163,7 +163,7 @@ fn child_env(vars: impl IntoIterator<Item = (String, String)>, cwd: &Path) -> Ve
         .filter(|(key, _)| !matches!(key.as_str(), "ELECTRON_RUN_AS_NODE" | "_" | "VSCODE_CWD" | "VSCODE_CLI" | "ELECTRON_NO_ATTACH_CONSOLE"))
         .collect();
     env.push(("VSCODE_CLI".into(), "1".into()));
-    // Always pass the CLI's working directory so a stale inherited VSCODE_CWD (e.g. from a parent IDE) does not override `rscode .`.
+    // Always pass the CLI's working directory so a stale inherited VSCODE_CWD (e.g. from a parent IDE) does not override `almac-code .`.
     env.push(("VSCODE_CWD".into(), cwd.to_string_lossy().into_owned()));
     env.push(("ELECTRON_NO_ATTACH_CONSOLE".into(), "1".into()));
     env
@@ -442,16 +442,16 @@ mod tests {
     fn only_the_launcher_scripts_start_the_cli() {
         let is_cli = |run_as_node: bool, args: &[&str]| super::is_cli_start(run_as_node, &args.iter().map(|arg| arg.to_string()).collect::<Vec<_>>());
         // code.sh on Linux and macOS, and the Git Bash one on Windows, which passes `cygpath -m`'s `/`.
-        assert!(is_cli(true, &["rscode", "/usr/share/rscode/bin/../resources/app/out/cli.js", "folder"]));
-        assert!(is_cli(true, &["rscode", "/Applications/RSCode.app/Contents/Resources/app/out/cli.js"]));
-        assert!(is_cli(true, &["rscode.exe", "C:/RSCode/resources/app/out/cli.js", "--version"]));
+        assert!(is_cli(true, &["almac-code", "/usr/share/almac-code/bin/../resources/app/out/cli.js", "folder"]));
+        assert!(is_cli(true, &["almac-code", "/Applications/Almac Code.app/Contents/Resources/app/out/cli.js"]));
+        assert!(is_cli(true, &["almac-code.exe", "C:/Almac Code/resources/app/out/cli.js", "--version"]));
         #[cfg(windows)]
-        assert!(is_cli(true, &["rscode.exe", r"C:\RSCode\bin\..\resources\app\out\cli.js", "folder"]));
+        assert!(is_cli(true, &["almac-code.exe", r"C:\Almac Code\bin\..\resources\app\out\cli.js", "folder"]));
         // An inherited variable: the folder is the app's to open.
-        assert!(!is_cli(true, &["rscode", "/home/me/project"]));
-        assert!(!is_cli(true, &["rscode", "--new-window", "/home/me/project"]));
-        assert!(!is_cli(true, &["rscode"]));
-        assert!(!is_cli(false, &["rscode", "/usr/share/rscode/resources/app/out/cli.js"]));
+        assert!(!is_cli(true, &["almac-code", "/home/me/project"]));
+        assert!(!is_cli(true, &["almac-code", "--new-window", "/home/me/project"]));
+        assert!(!is_cli(true, &["almac-code"]));
+        assert!(!is_cli(false, &["almac-code", "/usr/share/almac-code/resources/app/out/cli.js"]));
     }
 
     #[test]
@@ -481,7 +481,7 @@ mod tests {
 
     #[test]
     fn piped_input_is_written_as_text_of_the_terminal_encoding() {
-        let path = std::env::temp_dir().join(format!("rscode-cli-stdin-{}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("almac-code-cli-stdin-{}", std::process::id()));
         let file = std::fs::File::create(&path).unwrap();
         super::copy_stdin(&[b'G', 0xFC, b'n'][..], file, "iso88591");
         assert_eq!(std::fs::read_to_string(&path).unwrap(), "Gün");
@@ -490,7 +490,7 @@ mod tests {
 
     #[test]
     fn uninstall_extension_runs_in_the_cli_without_the_app() {
-        let root = std::env::temp_dir().join(format!("rscode-cli-uninstall-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("almac-code-cli-uninstall-{}", std::process::id()));
         let extensions = root.join("extensions");
         std::fs::create_dir_all(extensions.join("port.sample-1.0.0")).unwrap();
         let manifest = serde_json::json!({ "name": "sample", "publisher": "port", "version": "1.0.0", "engines": { "vscode": "^1.80.0" } });
@@ -498,7 +498,7 @@ mod tests {
         let entries = serde_json::json!([{ "identifier": { "id": "port.sample" }, "version": "1.0.0", "relativeLocation": "port.sample-1.0.0" }]);
         std::fs::write(extensions.join("extensions.json"), entries.to_string()).unwrap();
 
-        let args = ["rscode", "cli.js", "--user-data-dir", root.to_str().unwrap(), "--uninstall-extension", "port.sample"].map(String::from).to_vec();
+        let args = ["almac-code", "cli.js", "--user-data-dir", root.to_str().unwrap(), "--uninstall-extension", "port.sample"].map(String::from).to_vec();
         assert_eq!(super::main(args, &root, Path::new(env!("VSCODE_SRC"))), 0);
 
         let profile = std::fs::read_to_string(extensions.join("extensions.json")).unwrap();
@@ -513,10 +513,10 @@ mod tests {
             ("ELECTRON_RUN_AS_NODE".into(), "1".into()),
             ("VSCODE_CWD".into(), r"C:\Windows\System32".into()),
         ];
-        let cwd = Path::new(r"D:\projects\rscode");
+        let cwd = Path::new(r"D:\projects\almac-code");
         let env = super::child_env(vars, cwd);
         assert!(!env.iter().any(|(key, _)| key == "ELECTRON_RUN_AS_NODE"));
         let cwds: Vec<&str> = env.iter().filter(|(key, _)| key == "VSCODE_CWD").map(|(_, value)| value.as_str()).collect();
-        assert_eq!(cwds, [r"D:\projects\rscode"]);
+        assert_eq!(cwds, [r"D:\projects\almac-code"]);
     }
 }

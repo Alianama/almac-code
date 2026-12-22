@@ -1,7 +1,7 @@
 //! Workspace extension recommendations: workspaceExtensionsConfig.ts reads `extensions.json` of each folder and the
 //! workspace file's `extensions` key, workspaceRecommendations.ts validates the ids, and
 //! extensionIgnoredRecommendationsService.ts drops the unwanted and globally ignored ones.
-//! Port decision: a folder's `extensions.json` is read from `.vscode/` and `.rscode/`, `.rscode/` winning per key.
+//! Port decision: a folder's `extensions.json` is read from `.vscode/` and `.almac-code/`, `.almac-code/` winning per key.
 
 use crate::nls::localize_key;
 use std::path::Path;
@@ -22,7 +22,7 @@ pub struct ExtensionsConfig {
     pub unwanted_recommendations: Option<Vec<String>>,
 }
 
-/// `resolveWorkspaceFolderExtensionConfig`: `<folder>/.vscode/extensions.json`, then `.rscode/extensions.json` per key.
+/// `resolveWorkspaceFolderExtensionConfig`: `<folder>/.vscode/extensions.json`, then `.almac-code/extensions.json` per key.
 pub fn read_folder_config(folder: &Path) -> ExtensionsConfig {
     let mut config = ExtensionsConfig::default();
     for dir in FOLDER_CONFIG_DIRS {
@@ -123,7 +123,7 @@ pub fn prompt_message(extensions: &[(String, String)]) -> String {
     crate::nls::localize_args("vs/workbench/contrib/extensions/browser/extensionRecommendationNotificationService#recommended", "Do you want to install the recommended {0} for {1}?", &[&what, &localize_key(Some("vs/workbench/contrib/extensions/browser/extensionRecommendationNotificationService#this repository"), "this repository")])
 }
 
-/// RSCode product tips are scoped to a reviewed endpoint. A user store with the same id
+/// Almac Code product tips are scoped to a reviewed endpoint. A user store with the same id
 /// or a different protocol must never inherit them, even when it shadows a store name.
 pub fn product_recommendations(distribution: &Value, sources: &Value, stores: &exthost::stores::Stores) -> Vec<(String, String)> {
     let mut tips = Vec::new();

@@ -1,6 +1,6 @@
-# RSCode agent instructions
+# Almac Code agent instructions
 
-RSCode is a Rust/GPUI port of VS Code 1.151.0 (README.md). Upstream VS Code is a checkout in `upstream/` (`VSCODE_SRC`), never edited: the upstream changes the port needs are `port/patches/*.patch` and `port/product.json`.
+Almac Code is a Rust/GPUI port of VS Code 1.151.0 (README.md). Upstream VS Code is a checkout in `upstream/` (`VSCODE_SRC`), never edited: the upstream changes the port needs are `port/patches/*.patch` and `port/product.json`.
 
 The owner's message wins over this file. This file wins over a skill, a document and a comment in the code: where two of them disagree, follow the higher one and name the disagreement in the report.
 
@@ -12,7 +12,7 @@ Three ways to lose work or leak it:
 
 The port's state, about 1 MB: search it with `rg`, never read it whole.
 
-- The ledger, the one source of truth. `port/ledger.md`, the open work: decisions, milestones with their "done when" checks and status; `port/ledger/done.md` the closed work. `port/ledger/units/<area>.md`, the Units table: one row per upstream unit with its milestone, status, open gaps and the narrowest check that proves it (`rg -n '^\| workbench/contrib/scm ' port/ledger/units`). A gap leaves its cell and an item turns `done` and moves to `done.md` in the commit that closes it; `bun port/tools/ledger/ledger-check.ts` checks the tables agree. A row that tracks a GitHub issue names it as `rscode#N`; `bun port/tools/ledger/ledger-issues.ts` lists where the rows and the issues disagree.
+- The ledger, the one source of truth. `port/ledger.md`, the open work: decisions, milestones with their "done when" checks and status; `port/ledger/done.md` the closed work. `port/ledger/units/<area>.md`, the Units table: one row per upstream unit with its milestone, status, open gaps and the narrowest check that proves it (`rg -n '^\| workbench/contrib/scm ' port/ledger/units`). A gap leaves its cell and an item turns `done` and moves to `done.md` in the commit that closes it; `bun port/tools/ledger/ledger-check.ts` checks the tables agree. A row that tracks a GitHub issue names it as `almac-code#N`; `bun port/tools/ledger/ledger-issues.ts` lists where the rows and the issues disagree.
 - `port/notes.md`: decisions, traps and findings per milestone, reached from the ledger rows (`rg -n '^## ' port/notes.md` lists its sections).
 
 How the code is built, read before the first edit in an area:
@@ -30,12 +30,12 @@ Rules:
 - Use `port/tools/infra/studio '<cmd>'` for builds and tests when you have SSH access to the Studio. Without access or if the Studio is unreachable, build locally and run non-GUI tests directly (see [Testing](docs/testing.md)). Run GUI tools on the Studio with `port/tools/infra/studio --lane '<cmd>'`.
 - Run tests with `port/tools/checks/cargo-test [-p <crate>] <filter>`, and every other cargo command as `cargo gc <cmd>` (bounds `native/target`): only failures and summaries, and a filter that matches nothing fails.
 - Markdown: one paragraph per source line, no hard wrapping.
-- Whenever you update `README.md`, check that all information on rscode.app (`site/`) is current, including coverage, benchmarks, versions, supported platforms and download links. Update any stale information in the same change.
+- Whenever you update `README.md`, check that all information on almac-code.app (`site/`) is current, including coverage, benchmarks, versions, supported platforms and download links. Update any stale information in the same change.
 - UI labels use title-style capitalization, as upstream's.
 - Remove temporary files and scripts made while working.
 - Release channel by tag: a version or tag ending in `-insider` (`v1.148.0.1-insider`) is a pre-release, published as a GitHub pre-release; one without it (`v1.148.0.1`) is latest (stable), published as GitHub's latest release.
-- Release notes follow [1.151.0.3](https://github.com/rokartur/rscode/releases/tag/v1.151.0.3), [the template](.github/RELEASE_TEMPLATE.md) and [the release checklist](docs/packaging.md#release-notes). Lead with the most important upgrade, especially changes to signing or security. Include verification instructions, highlights, direct downloads by platform and architecture, SHA-256 checksums and a full changelog grouped by topic with links to every PR and direct commit since the previous published release. Keep the comparison link alongside the in-page changelog.
-- Benchmarks by release, from the release after 1.150.0.1: each release's GitHub notes carry the `port/tools/perf/bench` table of that build against VS Code, Zed, Winc and Wu, with the commit, the date and the machine load; the README's Benchmark section holds no numbers, only a link to the notes of the latest release (`https://github.com/rokartur/rscode/releases/latest`). `port/results/project/benchmark.md` keeps the raw samples.
+- Release notes follow [1.151.0.3](https://github.com/Alianama/almac-code/releases/tag/v1.151.0.3), [the template](.github/RELEASE_TEMPLATE.md) and [the release checklist](docs/packaging.md#release-notes). Lead with the most important upgrade, especially changes to signing or security. Include verification instructions, highlights, direct downloads by platform and architecture, SHA-256 checksums and a full changelog grouped by topic with links to every PR and direct commit since the previous published release. Keep the comparison link alongside the in-page changelog.
+- Benchmarks by release, from the release after 1.150.0.1: each release's GitHub notes carry the `port/tools/perf/bench` table of that build against VS Code, Zed, Winc and Wu, with the commit, the date and the machine load; the README's Benchmark section holds no numbers, only a link to the notes of the latest release (`https://github.com/Alianama/almac-code/releases/latest`). `port/results/project/benchmark.md` keeps the raw samples.
 - `unsafe` only in `app` and `exthost`, each block under a `// SAFETY:` comment that names the fact it relies on, its file a row of the inventory in `docs/memory-safety.md`. The check: `cargo gc clippy --workspace --all-targets --locked -- -D warnings`.
 - Speed and memory are the product: the goal is the fastest editor there is, ahead of Zed on every benchmark and lowest in RAM, with every VS Code feature (`docs/performance.md`). Every change picks the design that costs the least time and memory; one that makes a measured number worse names it and why in the report.
 - No I/O and no work in proportion to the whole document or tree on the main thread in a hot path. A change to a hot path reports the numbers of its gate (`docs/performance.md`) from before and after.
@@ -44,7 +44,7 @@ Rules:
 
 ## Orchestration
 
-The lead in the owner's thread is always the [director](.agents/profiles/director.md). Handle simple local tasks and direct commands yourself unless the owner requests the team. For issue batches, plans, implementation, investigations, audits, independent reviews, security-sensitive changes, named roles or resuming team work, follow [`$rscode-team`](.agents/skills/rscode-team/SKILL.md) and delegate the roles the task needs. See the [team guide](.agents/README.md) for examples.
+The lead in the owner's thread is always the [director](.agents/profiles/director.md). Handle simple local tasks and direct commands yourself unless the owner requests the team. For issue batches, plans, implementation, investigations, audits, independent reviews, security-sensitive changes, named roles or resuming team work, follow [`$almac-code-team`](.agents/skills/almac-code-team/SKILL.md) and delegate the roles the task needs. See the [team guide](.agents/README.md) for examples.
 
 Only the director assigns work, requests corrections and accepts results. Each worker follows its brief and profile, reports directly to the director and never delegates. “Bez agentów” keeps all work in the current thread.
 
@@ -52,11 +52,15 @@ Only the director assigns work, requests corrections and accepts results. Each w
 
 ### Issue tracker
 
-GitHub Issues in `rokartur/rscode` via `gh`. See `docs/agents/issue-tracker.md`.
+GitHub Issues in `Alianama/almac-code` via `gh`. See `docs/agents/issue-tracker.md`.
 
 ### Pull requests
 
-Open every pull request through `.agents/skills/pr/SKILL.md`, the repo's own `pr` skill. It replaces the global one here, because it adds the `rscode` remote and the labels the review bot leaves to a person. It asks `rokartur-review` for review only when the user asks.
+Open every pull request through `.agents/skills/pr/SKILL.md`, the repo's own `pr` skill. It replaces the global one here, because it adds the labels this repo uses.
+
+### Upstream
+
+Almac Code started from RSCode by Artur Rok (github.com/rokartur/rscode, Apache-2.0; NOTICE.txt). Its changes come in through a remote named `rscode` (`git remote add rscode https://github.com/rokartur/rscode.git`, then `git fetch rscode` and a merge on a branch, never GitHub's Sync fork with Discard commits); `rscode#N` in the ledger and notes are that repo's issues. The extension contract keeps RSCode's names so its extensions install unchanged: the `engines.rscode` and `rscodeWasm` manifest keys, the `rscode:extension` WIT world, `registry/` and `extensions/`.
 
 ### Triage labels
 

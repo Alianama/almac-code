@@ -1,4 +1,4 @@
-"""Interactive installer for stable RSCode releases. Requires Python 3.10+."""
+"""Interactive installer for stable Almac Code releases. Requires Python 3.10+."""
 
 import hashlib
 import json
@@ -14,8 +14,8 @@ import time
 from pathlib import Path
 from urllib.request import urlopen
 
-REPO = "rokartur/rscode"
-WINGET_ID = "rokartur.RSCode"
+REPO = "Alianama/almac-code"
+WINGET_ID = "rokartur.Almac Code"
 MANAGERS = {"deb": "apt-get", "rpm": "dnf", "pacman": "pacman", "flatpak": "flatpak", "snap": "snap", "nix": "nix"}
 
 
@@ -46,7 +46,7 @@ def width():
 
 def heading():
     logo = paint(glyph("\u25e2\u25e4", "//"), BOLD_ORANGE)
-    print(f"\n  {logo}  {paint('RSCode', BOLD_ORANGE)}  {paint('Stable', '2')}")
+    print(f"\n  {logo}  {paint('Almac Code', BOLD_ORANGE)}  {paint('Stable', '2')}")
     print(paint("  " + glyph("\u2500", "-") * (width() - 2), "2"))
 
 
@@ -78,7 +78,7 @@ def progress(received, total):
 def architecture(machine):
     arch = {"x86_64": "x64", "amd64": "x64", "aarch64": "arm64", "arm64": "arm64"}
     if machine.lower() not in arch:
-        raise ValueError(f"Unsupported CPU {machine}. RSCode requires x64 or ARM64.")
+        raise ValueError(f"Unsupported CPU {machine}. Almac Code requires x64 or ARM64.")
     return arch[machine.lower()]
 
 
@@ -92,14 +92,14 @@ def download(directory, arch, kind):
         release = json.load(response)
     tag = release["tag_name"]
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+", tag):
-        raise ValueError("Unexpected RSCode release tag.")
+        raise ValueError("Unexpected Almac Code release tag.")
     version = tag[1:]
     if kind == "exe":
-        name = f"RSCodeUserSetup-{arch}-{version}.exe"
+        name = f"AlmacCodeUserSetup-{arch}-{version}.exe"
     elif kind == "zip":
-        name = f"RSCode-{version}-darwin-{arch}.zip"
+        name = f"AlmacCode-{version}-darwin-{arch}.zip"
     else:
-        name = f"RSCode-{version}-linux-{arch}.{kind}"
+        name = f"AlmacCode-{version}-linux-{arch}.{kind}"
     asset = next((a for a in release["assets"] if a["name"] == name), {})
     if kind == "pacman" and not asset:
         raise PacmanUnavailable(f"No Arch package for {tag} on {arch}.")
@@ -163,7 +163,7 @@ def execute(args, name):
             raise
         if code:
             output.seek(0)
-            with tempfile.NamedTemporaryFile(prefix="rscode-", suffix=".log", delete=False) as log:
+            with tempfile.NamedTemporaryFile(prefix="almac-code-", suffix=".log", delete=False) as log:
                 shutil.copyfileobj(output, log)
             raise ValueError(f"{name} failed (exit {code}). See {log.name} for details.")
 
@@ -173,11 +173,11 @@ def run(*args):
     tool = Path(command[0]).stem
     name = {"brew": "Homebrew", "winget": "WinGet", "scoop": "Scoop"}.get(tool, tool)
     if tool == "mv":
-        status("Install", "Moving RSCode to Applications")
+        status("Install", "Moving Almac Code to Applications")
     elif tool == "scoop" and command[1] == "bucket":
         status("Scoop", "Adding the Extras bucket")
     else:
-        status("Install", f"Installing RSCode with {name}")
+        status("Install", f"Installing Almac Code with {name}")
 
     # Keep native transaction summaries and confirmation prompts visible.
     if tool in ("apt-get", "dnf", "pacman", "flatpak", "snap", "mv"):
@@ -188,16 +188,16 @@ def run(*args):
 
 def macos(arch):
     if shutil.which("brew"):
-        run("brew", "install", "--cask", "rscode")
-        return "Open RSCode from Applications."
-    destination = Path("/Applications/RSCode.app")
+        run("brew", "install", "--cask", "almac-code")
+        return "Open Almac Code from Applications."
+    destination = Path("/Applications/Almac Code.app")
     if os.path.lexists(destination):
-        raise ValueError(f"{destination} already exists. Use Check for Updates in RSCode.")
+        raise ValueError(f"{destination} already exists. Use Check for Updates in Almac Code.")
     status("Method", "Homebrew unavailable. Installing the macOS ZIP in /Applications.")
     with tempfile.TemporaryDirectory() as tmp:
         package = download(Path(tmp), arch, "zip")
-        app = Path(tmp) / "RSCode.app"
-        status("Extract", "Unpacking RSCode")
+        app = Path(tmp) / "Almac Code.app"
+        status("Extract", "Unpacking Almac Code")
         execute(["ditto", "-x", "-k", package, tmp], "Extraction")
         status("Verify", "Checking the app signature")
         execute(
@@ -207,7 +207,7 @@ def macos(arch):
         prefix = [] if os.access(destination.parent, os.W_OK) else ["sudo"]
         run(*prefix, "mv", "-n", app, destination)
         if app.exists():
-            raise ValueError(f"Could not move RSCode to {destination}.")
+            raise ValueError(f"Could not move Almac Code to {destination}.")
     return f"Open {destination}."
 
 
@@ -238,7 +238,7 @@ def windows(arch):
             == 0
         ):
             run("winget", "install", *options, "--disable-interactivity")
-            return "Open RSCode from Start."
+            return "Open Almac Code from Start."
         status("WinGet", "Package unavailable. Checking Scoop.")
     scoop = shutil.which("scoop")
     if scoop:
@@ -250,8 +250,8 @@ def windows(arch):
         )
         if not re.search(r"(?im)^\s*extras\s", buckets):
             run(scoop, "bucket", "add", "extras")
-        run(scoop, "install", "extras/rscode")
-        return "Open RSCode from Start."
+        run(scoop, "install", "extras/almac-code")
+        return "Open Almac Code from Start."
     folder = downloads_folder()
     status("Method", "Downloading Windows User Setup to Downloads")
     folder.mkdir(parents=True, exist_ok=True)
@@ -342,7 +342,7 @@ def install_linux(arch, method):
     status("Package", {"deb": "DEB", "rpm": "RPM", "pacman": "Pacman"}.get(method, method))
     if method == "nix":
         run("nix", "profile", "install", f"github:{REPO}")
-        return "Run rscode to start."
+        return "Run almac-code to start."
     if method == "AppImage":
         status("Requires", "WebKitGTK 4.1, GTK 3 and OpenSSL 3")
         folder = Path.home() / ".local/bin"
@@ -350,14 +350,14 @@ def install_linux(arch, method):
         with tempfile.TemporaryDirectory(dir=folder) as tmp:
             package = download(Path(tmp), arch, method)
             package.chmod(0o755)
-            destination = folder / "rscode"
+            destination = folder / "almac-code"
             os.link(package, destination)
         return f"Run {destination} to start."
     with tempfile.TemporaryDirectory() as tmp:
         package = download(Path(tmp).resolve(), arch, method)
         if method == "flatpak":
             run(manager, "install", "--user", package)
-            return "Run flatpak run io.github.rokartur.rscode to start."
+            return "Run flatpak run io.github.rokartur.almac-code to start."
         # Let apt's _apt sandbox traverse the directory and read the package.
         package.chmod(0o644)
         package.parent.chmod(0o711)
@@ -367,12 +367,12 @@ def install_linux(arch, method):
         else:
             flags = ["--classic", "--dangerous"] if method == "snap" else []
             run(*prefix, manager, "install", *flags, package)
-    return "Run rscode to start."
+    return "Run almac-code to start."
 
 
 def main():
     if sys.version_info < (3, 10):  # noqa: UP036 - downloaded outside the repo
-        raise ValueError("The RSCode installer requires Python 3.10 or later.")
+        raise ValueError("The Almac Code installer requires Python 3.10 or later.")
     system = platform.system()
     machine = platform.machine()
     if system == "Windows":

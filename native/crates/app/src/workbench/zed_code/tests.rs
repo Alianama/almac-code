@@ -566,7 +566,7 @@ fn the_bridge_starts_a_zed_server_with_the_extension_s_options_and_configuration
 
 #[gpui::test]
 fn rscode_wasm_commands_follow_workspace_trust_update_and_removal(cx: &mut TestAppContext) {
-    let (fixture, workbench, cx) = workbench_with_packages("rscode", &[], cx);
+    let (fixture, workbench, cx) = workbench_with_packages("almac-code", &[], cx);
     let dir = fixture.dir.join("example");
     std::fs::create_dir_all(&dir).unwrap();
     let mut manifest: Value = serde_json::from_str(include_str!("../../../../../../extensions/examples/rust/package.json")).unwrap();
