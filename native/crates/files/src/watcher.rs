@@ -1216,7 +1216,7 @@ mod tests {
     /// Set by the test that runs the ignored one in a user namespace it made: run directly, also in a rootless
     /// container, it would lower that namespace's `/proc/sys/user/max_inotify_watches`.
     #[cfg(target_os = "linux")]
-    const UNSHARED: &str = "RSCODE_TEST_IN_NEW_USER_NAMESPACE";
+    const UNSHARED: &str = "ALMAC_CODE_TEST_IN_NEW_USER_NAMESPACE";
 
     /// Cases from src/vs/platform/files/test/common/watcher.test.ts `EventCoalescer`.
     #[test]

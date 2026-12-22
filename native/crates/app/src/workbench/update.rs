@@ -82,7 +82,7 @@ impl Workbench {
         if self.update_title_bar_entry_visible() && self.setting("workbench.activityBar.location") == "top" {
             return None;
         }
-        let name = crate::product::get("nameShort").as_str().unwrap_or("RSCode");
+        let name = crate::product::get("nameShort").as_str().unwrap_or("Almac Code");
         match &self.update_state {
             State::AvailableForDownload { .. } | State::Downloaded { .. } | State::Ready { .. } => Some((Badge::Number(1), format!("New {name} update available."))),
             State::CheckingForUpdates { .. } => Some((Badge::Progress, format!("Checking for {name} updates..."))),
@@ -179,7 +179,7 @@ mod tests {
         let settings = Arc::new(Mutex::new(config::service::Settings::load(config::registry::Registry::with_extensions(&[]), dir.join("User"), None)));
         let host = crate::host_sync::HostSync::new(std::sync::mpsc::channel().0);
         let shared_storage = Arc::new(Mutex::new(storage::Storage::in_memory()));
-        cx.update(|cx| cx.set_global(crate::AppState { args: vec!["rscode".into()], runtime: exthost::Runtime::Bun, user_data: dir.clone(), app_root: app_root.clone(), builtins: Vec::new(), user_extensions_folder: dir.join("extensions"), shared_storage }));
+        cx.update(|cx| cx.set_global(crate::AppState { args: vec!["almac-code".into()], runtime: exthost::Runtime::Bun, user_data: dir.clone(), app_root: app_root.clone(), builtins: Vec::new(), user_extensions_folder: dir.join("extensions"), shared_storage }));
         let (workbench, cx) = cx.add_window_view(|_, cx| Workbench::new(theme, app_root.clone(), None, crate::languages::Languages::new(&[]), settings, host, cx));
         cx.run_until_parked();
         (workbench, cx)

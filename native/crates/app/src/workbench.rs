@@ -2276,7 +2276,7 @@ impl Workbench {
         header_case(text, self.setting("workbench.experimental.modernUIUppercaseViewHeaders") == true, preserve_case)
     }
 
-    /// The letterpress of an empty group, `size` wide (256px, 200px in a part of several groups): the RSCode logo
+    /// The letterpress of an empty group, `size` wide (256px, 200px in a part of several groups): the Almac Code logo
     /// in place of upstream's, in the fill and opacity of upstream's letterpress-*.svg for the theme kind.
     fn watermark(&self, size: f32) -> Div {
         let color = match self.theme.kind {
@@ -2473,7 +2473,7 @@ fn is_tahoe_or_newer() -> bool {
 /// written once to the temporary folder.
 fn letterpress_path() -> String {
     static PATH: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
-        let path = std::env::temp_dir().join(format!("rscode-letterpress-{}.svg", std::process::id()));
+        let path = std::env::temp_dir().join(format!("almac-code-letterpress-{}.svg", std::process::id()));
         std::fs::write(&path, include_str!("workbench/letterpress.svg")).expect("the temporary folder is writable");
         path.to_string_lossy().into_owned()
     });
@@ -2554,7 +2554,7 @@ mod tests {
         let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../port/fixtures/workspace");
         let host = HostSync::new(std::sync::mpsc::channel().0);
         let (workbench, cx) = cx.add_window_view(|_, cx| Workbench::new(theme, app_root.clone(), Some(Workspace::folder(folder)), Languages::new(&[]), crate::default_settings(), host, cx));
-        let user = std::env::temp_dir().join(format!("rscode-{}-{}", crate::test_name(), std::process::id())).join("User");
+        let user = std::env::temp_dir().join(format!("almac-code-{}-{}", crate::test_name(), std::process::id())).join("User");
         workbench.update(cx, |workbench, _| {
             workbench.settings = std::sync::Arc::new(std::sync::Mutex::new(config::service::Settings::load(config::registry::Registry::with_extensions(&[]), user, None)));
         });

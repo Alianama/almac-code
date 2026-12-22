@@ -2,61 +2,39 @@
   <img src="port/assets/icon.png" alt="" width="128" height="128">
 </p>
 
-<h1 align="center">RSCode</h1>
+<h1 align="center">Almac Code</h1>
 
 <p align="center">
-  Visual Studio Code, rebuilt in Rust
+  Visual Studio Code, rebuilt in Rust, with an Almac look
 </p>
 
 <p align="center">
-  <a href="https://github.com/rokartur/rscode/releases/latest"><b>Download</b></a>
+  <a href="#build"><b>Build</b></a>
   &nbsp;·&nbsp;
-  <a href="#benchmark">Benchmark</a>
+  <a href="#whats-different">What's different</a>
+  &nbsp;·&nbsp;
+  <a href="#performance">Performance</a>
   &nbsp;·&nbsp;
   <a href="#coverage">Coverage</a>
   &nbsp;·&nbsp;
   <a href="#translation">Translation</a>
-  &nbsp;·&nbsp;
-  <a href="#build">Build</a>
 </p>
 
-![RSCode with the VS Code source open, dark theme](port/assets/screenshot.png)
+VS Code 1.150.0 rebuilt as a native app in Rust on [GPUI](https://www.gpui.rs). The workbench, editor and services are Rust; extensions run unchanged in VS Code's own extension host, on Bun, and come from Open VSX. Same keyboard, mouse, settings and extension API as VS Code. VS Code itself is a plain checkout of its release tag that the build reads and never edits.
 
-VS Code 1.150.0 rebuilt as a native app in Rust on [GPUI](https://www.gpui.rs). The workbench, editor and services are Rust; extensions run unchanged in VS Code's own extension host, on Bun. Same look, keyboard, mouse, settings and extension API, checked part by part against the upstream source. Not a fork: this repository holds the port only, and VS Code is a plain checkout of its release tag that the build reads and never edits.
-
-Extensions come from Open VSX, and more VS Code galleries can be added as stores.
+Almac Code is the editor of the Almac family ([Almac Browruster](https://github.com/Alianama/almac-browruster)), and the successor of [Almac Coderuster](https://github.com/Alianama/almac-coderuster). It is built on [RSCode](https://github.com/rokartur/rscode) by Artur Rok.
 
 Builds for macOS, Linux and Windows.
 
-## Benchmark
+## What's different
 
-Opening the VS Code 1.150.0 source (22,408 files) with warm caches, median of 5 runs, RSCode at commit 434858bad42 (PR #511):
+- **Almac themes:** the nine Almac pixel skins as color themes (Preferences: Color Theme): Almac Classic, Classic Dark, Pastel, Midnight, Horror, Gaming, Game Boy, Terminal and Synthwave.
+- **Almac branding:** its own name, icon, settings folder (`~/.almac-code`) and URL scheme (`almac-code://`), so it installs next to VS Code and RSCode without sharing their settings.
+- Coming from Almac Coderuster: a live view of what Claude Code reads, edits and runs, a Cloud & IaC panel, and built-in Excel, Word and draw.io editors.
 
-| | RSCode 434858bad42 | VS Code 1.150.0 | Zed 1.32.0 |
-|---|---|---|---|
-| Window with the folder | **0.57 s** | 0.72 s | 0.66 s |
-| Ready (CPU settled) | **2.3 s** | 12.2 s | 2.4 s |
-| Peak memory (footprint, all processes) | 223 MiB | 1203 MiB | **162 MiB** |
-| Peak memory (RSS, all processes) | 343 MiB | 2024 MiB | **276 MiB** |
-| Memory at 90 s (footprint, all processes) | 200 MiB | 716 MiB | **146 MiB** |
-| CPU time until ready | **1.3 s** | 9.2 s | 1.9 s |
-| Idle CPU, 60 to 90 s after launch | 0.7 % of a core | **0.6 %** of a core | 0.7 % of a core |
-| Quit | **0.14 s** | 1.20 s | 0.28 s |
+## Performance
 
-The latest release, RSCode 1.150.0.1, in the same run:
-
-| | RSCode 1.150.0.1 | VS Code 1.150.0 | Zed 1.32.0 |
-|---|---|---|---|
-| Window with the folder | **0.56 s** | 0.72 s | 0.66 s |
-| Ready (CPU settled) | **2.3 s** | 12.2 s | 2.4 s |
-| Peak memory (footprint, all processes) | 232 MiB | 1203 MiB | **162 MiB** |
-| Peak memory (RSS, all processes) | 342 MiB | 2024 MiB | **276 MiB** |
-| Memory at 90 s (footprint, all processes) | 208 MiB | 716 MiB | **146 MiB** |
-| CPU time until ready | **1.3 s** | 9.2 s | 1.9 s |
-| Idle CPU, 60 to 90 s after launch | **0.4 %** of a core | 0.6 % of a core | 0.7 % of a core |
-| Quit | **0.13 s** | 1.20 s | 0.28 s |
-
-Release builds with default settings, the same built-in extensions in RSCode and VS Code, AI features off in VS Code and Zed (RSCode leaves them out), on a Mac Studio (M1 Max, 32 GB, macOS 27) with no other build running (1-minute load 2.9 to 8.3), VS Code and Zed their newest releases on 2026-12-14. All are measured from outside the same way: [`port/tools/bench`](port/tools/bench) runs it, and [port/results/benchmark.md](port/results/benchmark.md) has the method, the raw samples and the command. RSCode's ready is bimodal, about 1.1 or 2.8 s, so its median moves between runs.
+RSCode, the base of Almac Code, opens the VS Code source (22,408 files) in 0.56 s, is ready in 2.3 s and peaks at about 232 MiB of memory, where VS Code 1.150.0 takes 12.2 s and 1,203 MiB. These are RSCode's own measurements on a Mac Studio (M1 Max): the method, raw samples and tool are in [port/results/benchmark.md](port/results/benchmark.md) and [`port/tools/bench`](port/tools/bench). Almac Code has not been benchmarked on its own yet.
 
 ## Coverage
 
@@ -130,29 +108,9 @@ Left out on purpose: AI features, Microsoft services, telemetry, remote and tunn
 | Tiếng Việt (vi) | 1.0.0 | `█████████░░░░░░░░░░░` 48% |
 <!-- translation:end -->
 
-## Cost
-
-The port was written by AI agents in 1,997 sessions, coordinators and their subagents, from 2026-11-23 to 2026-12-11: 145,096 model calls, 18.7 billion tokens.
-
-| Model | Calls | Input | Cache read | Cache write | Output | Cost |
-|---|---:|---:|---:|---:|---:|---:|
-| Claude Opus 5.5 | 135,350 | 0.27 M | 17,009 M | 1,034 M | 68.6 M | $10,055 |
-| Claude Mythos 5.2 | 2,159 | 0.0046 M | 192.4 M | 14.4 M | 2.4 M | $310 |
-| Claude Fable 5.2 | 227 | 0.0005 M | 49.7 M | 2.4 M | 0.2 M | $42 |
-| Claude Haiku 5.5 | 5,793 | 89.0 M | 48.7 M | 14.9 M | 10.1 M | $25 |
-| GPT-6 Luna | 1,567 | 5.4 M | 126.1 M | 0 | 0.7 M | $2 |
-| **All** | **145,096** | **95 M** | **17,426 M** | **1,066 M** | **81.8 M** | **$10,434** |
-
-Counted from the agent session logs, each call once; cost at OpenRouter list prices per token type, long-prompt tiers and 1-hour cache writes included. Prompt caching does most of the saving: the 17.4 billion cache-read tokens cost $3,452, at full input price they would cost $70,000.
-
 ## Download
 
-[Releases](https://github.com/rokartur/rscode/releases):
-
-- macOS: `darwin-arm64` for Apple silicon, `darwin-x64` for Intel. Signed, notarized, updates itself. Or install with [Homebrew](https://brew.sh): `brew install --cask rscode`.
-- Linux: `linux-x64` and `linux-arm64` archives (`.tar.gz`) and AppImages (`.AppImage`), glibc 2.39 or newer: Ubuntu 24.04, Debian 13, with WebKitGTK 4.1, GTK 3 and OpenSSL 3 installed (Ubuntu, Debian: `sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0t64 libssl3t64`; Fedora: `sudo dnf install webkit2gtk4.1 gtk3 'libssl.so.3()(64bit)'`). A preview: webviews in X11 sessions only (WebKitGTK 4.1), no self-update, the rest in the "M23 Linux" rows of [port/ledger.md](port/ledger.md).
-- Windows: `win32-x64` and `win32-arm64` user setups (`RSCodeUserSetup-<arch>-<version>.exe`) and zips. Unsigned, so SmartScreen warns on the first run. The user setup adds `rscode` to PATH and updates itself; the zip links to the download.
-- Nix: [flake.nix](flake.nix) packages the Linux archives and moves to each release once that release builds ([update-flake.yml](.github/workflows/update-flake.yml)). Run it with `nix run github:rokartur/rscode`, or install `packages.<system>.default` from a NixOS or Home Manager configuration.
+There are no Almac Code releases yet: build it from source below. Releases will be on [GitHub Releases](https://github.com/Alianama/almac-code/releases).
 
 ## Build
 
@@ -164,7 +122,7 @@ git clone --branch 1.150.0 --depth 1 https://github.com/microsoft/vscode upstrea
 cargo install cargo-gc --version 0.2.0 --locked
 bun port/tools/build-exthost
 (cd native && cargo gc build --release -p app)
-native/target/release/rscode
+native/target/release/almac-code
 ```
 
 [CI](.github/workflows/ci.yml) runs the ledger, README coverage and license checks, and `cargo test --workspace` on macOS arm64 and Linux x64 and arm64, on every push to main and pull request. Windows runs by hand in [windows.yml](.github/workflows/windows.yml) while it is paused.
@@ -173,6 +131,6 @@ native/target/release/rscode
 
 ## License
 
-[Apache-2.0](LICENSE.txt): the port by Artur Rok, derived from VS Code by Microsoft, whose MIT notice [NOTICE.txt](NOTICE.txt) keeps. Third-party notices: VS Code's `ThirdPartyNotices.txt` in `upstream/`, which the packaged app ships with the licenses of the packages it adds.
+[Apache-2.0](LICENSE.txt). Almac Code by Alianama, based on RSCode by Artur Rok, derived from VS Code by Microsoft, whose MIT notice [NOTICE.txt](NOTICE.txt) keeps. The Almac themes are MIT. Third-party notices: VS Code's `ThirdPartyNotices.txt` in `upstream/`, which the packaged app ships with the licenses of the packages it adds.
 
-<sub>Not affiliated with Microsoft. Visual Studio Code is a trademark of Microsoft.</sub>
+<sub>Not affiliated with Microsoft or with RSCode. Visual Studio Code is a trademark of Microsoft.</sub>

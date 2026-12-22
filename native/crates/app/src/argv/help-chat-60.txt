@@ -1,8 +1,8 @@
-RSCode 1.147.0
+Almac Code 1.147.0
 
-Usage: rscode chat [options] [prompt]
+Usage: almac-code chat [options] [prompt]
 
-To read from stdin, append '-' (e.g. 'ps aux | grep code | rscode chat <prompt> -')
+To read from stdin, append '-' (e.g. 'ps aux | grep code | almac-code chat <prompt> -')
 
 Options
   -m --mode <mode>        The mode to use for the chat

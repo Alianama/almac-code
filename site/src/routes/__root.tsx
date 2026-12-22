@@ -10,7 +10,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RSCode: Visual Studio Code, rebuilt in Rust" },
+      { title: "Almac Code: Visual Studio Code, rebuilt in Rust" },
       {
         name: "description",
         content:
@@ -22,7 +22,7 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: styles },
       { rel: "icon", href: icon },
     ],
-    // Vexdock analytics beacon, served first-party by the rscode.app proxy.
+    // Vexdock analytics beacon, served first-party by the almac-code.app proxy.
     scripts: [{ src: "/_vx/script.js", defer: true }],
   }),
   component: Root,

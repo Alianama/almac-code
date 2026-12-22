@@ -1,5 +1,5 @@
 //! The native app: the workbench, themed from the built-in theme files, over the running extension host.
-//! Usage: rscode [folder or .code-workspace file [file]] [--theme <settings id>] [--user-data-dir <dir>] [--screenshot <png>]
+//! Usage: almac-code [folder or .code-workspace file [file]] [--theme <settings id>] [--user-data-dir <dir>] [--screenshot <png>]
 //! [--screenshot-keys "<keystroke> ..."] [--screenshot-input <steps>] [--node] [--export-default-keybindings [<folder>]]
 //!   [--extensionDevelopmentPath=<dir> [--extensionTestsPath=<path>]]: the app exits with the test runner's code.
 // A GUI binary as Electron's, so a start from Explorer opens no console; cli::route_stdio_to_console finds the terminal's.
@@ -275,7 +275,7 @@ fn main() -> anyhow::Result<()> {
     perf::mark("code/willLoadExtensions");
     let builtins = scan_system_extensions(&app_root)?;
     perf::mark("code/didScanExtensions");
-    // Artur: user extensions live in ~/.rscode/extensions, the default user data dir's extensions folder.
+    // Artur: user extensions live in ~/.almac-code/extensions, the default user data dir's extensions folder.
     let extensions_folder = flag_value("--extensions-dir").map_or_else(|| user_data.join("extensions"), PathBuf::from);
     configure_unc_access(&user_data, &extensions_folder);
     // code/electron-main/main.ts `initServices` makes the extensions folder; the extensions watcher watches it.
@@ -859,7 +859,7 @@ fn restored_request(window: windows_state::WindowState) -> WindowRequest {
 
 #[test]
 fn a_finder_launch_restores_the_last_session_only_with_preserve() {
-    let user_data = std::env::temp_dir().join(format!("rscode-finder-launch-{}", std::process::id()));
+    let user_data = std::env::temp_dir().join(format!("almac-code-finder-launch-{}", std::process::id()));
     // The `fsPath` the stored folder URI reads back as: a lower-case drive letter on Windows.
     let user_data = PathBuf::from(uri::Uri::file(&user_data.to_string_lossy()).fs_path());
     let _ = std::fs::remove_dir_all(&user_data);
@@ -988,7 +988,7 @@ pub(crate) fn scan_system_extensions(app_root: &Path) -> anyhow::Result<Vec<Scan
 #[test]
 fn a_checkout_run_scans_the_port_extensions() {
     let ids: Vec<String> = scan_system_extensions(Path::new(env!("VSCODE_SRC"))).unwrap().into_iter().map(|extension| extension.id).collect();
-    for id in ["rscode.apache", "rscode.dotenv-intellisense", "rscode.theme-almac"] {
+    for id in ["almac-code.apache", "almac-code.dotenv-intellisense", "almac-code.theme-almac"] {
         assert!(ids.iter().any(|scanned| scanned == id), "{id} missing: {ids:?}");
     }
 }
@@ -1000,14 +1000,14 @@ pub(crate) fn home_dir() -> Option<PathBuf> {
 
 fn default_user_data() -> anyhow::Result<PathBuf> {
     let home = home_dir().ok_or_else(|| anyhow::anyhow!("HOME or USERPROFILE is not set"))?;
-    // Artur: all user data lives in ~/.rscode, product.json `dataFolderName`.
-    let dir = home.join(".rscode");
+    // Artur: all user data lives in ~/.almac-code, product.json `dataFolderName`.
+    let dir = home.join(".almac-code");
     move_legacy_user_data(&home.join(".vsrustium"), &dir)?;
     std::fs::create_dir_all(&dir)?;
     Ok(dir)
 }
 
-/// The data folder of VSRustium, the port's name before RSCode, becomes RSCode's on its first start.
+/// The data folder of VSRustium, the port's name before Almac Code, becomes Almac Code's on its first start.
 fn move_legacy_user_data(legacy: &Path, dir: &Path) -> anyhow::Result<()> {
     if dir.exists() || !legacy.is_dir() {
         return Ok(());
@@ -1016,10 +1016,10 @@ fn move_legacy_user_data(legacy: &Path, dir: &Path) -> anyhow::Result<()> {
 }
 
 #[test]
-fn the_vsrustium_data_folder_moves_once_and_never_over_rscode_data() {
-    let home = std::env::temp_dir().join(format!("rscode-legacy-data-{}", std::process::id()));
+fn the_vsrustium_data_folder_moves_once_and_never_over_almac_code_data() {
+    let home = std::env::temp_dir().join(format!("almac-code-legacy-data-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&home);
-    let (legacy, dir) = (home.join(".vsrustium"), home.join(".rscode"));
+    let (legacy, dir) = (home.join(".vsrustium"), home.join(".almac-code"));
     std::fs::create_dir_all(legacy.join("User")).unwrap();
     std::fs::write(legacy.join("User/settings.json"), "{}").unwrap();
     move_legacy_user_data(&legacy, &dir).unwrap();

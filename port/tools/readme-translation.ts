@@ -109,7 +109,7 @@ function portStrings() {
 }
 
 async function languagePack(id: string) {
-	const cache = join(tmpdir(), 'rscode-language-packs');
+	const cache = join(tmpdir(), 'almac-code-language-packs');
 	mkdirSync(cache, { recursive: true });
 	const latest = await (await openVsx(`https://open-vsx.org/api/MS-CEINTL/vscode-language-pack-${id}`)).json();
 	const vsix = join(cache, `${id}-${latest.version}.vsix`);

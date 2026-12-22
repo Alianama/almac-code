@@ -14,7 +14,7 @@ import { vscodeSrc } from '../vscode-src.ts';
 
 const arch = process.arch === 'arm64' ? 'arm64' : 'x64';
 const targetDir = process.env.CARGO_TARGET_DIR ?? join(process.cwd(), 'native/target');
-const source = join(targetDir, `RSCode-win32-${arch}`);
+const source = join(targetDir, `AlmacCode-win32-${arch}`);
 const out = process.env.OUT ?? targetDir;
 const productPath = join(source, 'resources/app/product.json');
 const product = JSON.parse(readFileSync(productPath, 'utf8'));
@@ -28,6 +28,8 @@ if (process.env.UPDATE_URL) {
 writeFileSync(productPath, JSON.stringify(product, null, '\t'));
 
 const version = displayVersion(product);
+// file names carry the name without spaces (AlmacCodeUserSetup-…), as the workflows and update feeds expect
+const fileName = product.nameShort.replaceAll(' ', '');
 const rawVersion = `${product.version.split('-')[0]}.${product.release}`;
-await Bun.$`iscc -Q -DSourceDir=${source} -DOutputDir=${out} -DArch=${arch} -DVersion=${version} -DRawVersion=${rawVersion} -DNameLong=${product.nameLong} -DNameShort=${product.nameShort} -DApplicationName=${product.applicationName} -DRepoDir=${process.cwd()} -DUpstream=${vscodeSrc} port/tools/windows/code.iss`;
-await writeFeedEntries(join(out, `${product.nameShort}UserSetup-${arch}-${version}.exe`), product, 'win32', `${arch}-user`);
+await Bun.$`iscc -Q -DSourceDir=${source} -DOutputDir=${out} -DArch=${arch} -DVersion=${version} -DRawVersion=${rawVersion} -DNameLong=${product.nameLong} -DNameShort=${product.nameShort} -DFileName=${fileName} -DApplicationName=${product.applicationName} -DRepoDir=${process.cwd()} -DUpstream=${vscodeSrc} port/tools/windows/code.iss`;
+await writeFeedEntries(join(out, `${fileName}UserSetup-${arch}-${version}.exe`), product, 'win32', `${arch}-user`);

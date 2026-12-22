@@ -418,7 +418,7 @@ impl Workbench {
     }
 
 
-    /// tasks.json of each folder through the configuration service (`.vscode/` and `.rscode/`), then
+    /// tasks.json of each folder through the configuration service (`.vscode/` and `.almac-code/`), then
     /// `_computeUserTasks`: the profile's tasks.json in the first folder, or the user home in an empty window.
     pub(super) fn configured_tasks(&mut self) -> Vec<Task> {
         let folders: Vec<PathBuf> = self.workspace().map(|workspace| workspace.folders.iter().filter_map(|folder| folder.local_path()).map(Path::to_path_buf).collect()).unwrap_or_default();
@@ -1145,7 +1145,7 @@ mod tests {
     fn a_task_without_a_folder_resolves_its_matchers_file_prefix_against_the_first_folder(cx: &mut gpui::TestAppContext) {
         let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-folderless-matcher-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("almac-code-folderless-matcher-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let workspace = config::workspace::Workspace { file: None, folders: vec![config::workspace::WorkspaceFolder::file(dir.clone(), "folder".into())], transient: false };
         let (workbench, cx) = cx.add_window_view(|_, cx| Workbench::new(theme, app_root.clone(), Some(workspace), crate::languages::Languages::new(&[]), crate::default_settings(), crate::host_sync::HostSync::new(std::sync::mpsc::channel().0), cx));
@@ -1184,7 +1184,7 @@ mod tests {
         use config::workspace::Workspace;
         let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-remove-folder-veto-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("almac-code-remove-folder-veto-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         for folder in ["User", "a", "b"] {
             std::fs::create_dir_all(dir.join(folder)).unwrap();
@@ -1241,7 +1241,7 @@ mod tests {
         use config::workspace::Workspace;
         let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-remove-folder-two-case-veto-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("almac-code-remove-folder-two-case-veto-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         for folder in ["User", "Folder", "folder"] {
             std::fs::create_dir_all(dir.join(folder)).unwrap();
@@ -1280,7 +1280,7 @@ mod tests {
         use config::workspace::Workspace;
         let app_root = Path::new(env!("VSCODE_SRC")).to_path_buf();
         let theme = crate::theme::load_theme(&[exthost::scan::scan_extension(&app_root.join("extensions/theme-defaults"), true).unwrap()], "Dark Modern").unwrap();
-        let dir = std::env::temp_dir().join(format!("rscode-remove-folder-meanwhile-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("almac-code-remove-folder-meanwhile-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         for folder in ["User", "a", "b", "n"] {
             std::fs::create_dir_all(dir.join(folder)).unwrap();

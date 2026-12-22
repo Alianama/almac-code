@@ -1,8 +1,8 @@
-RSCode 1.147.0
+Almac Code 1.147.0
 
-Usage: rscode [options] [paths...]
+Usage: almac-code [options] [paths...]
 
-To read from stdin, append '-' (e.g. 'ps aux | grep code | rscode -')
+To read from stdin, append '-' (e.g. 'ps aux | grep code | almac-code -')
 
 Options
   -d --diff <file> <file>                    Compare two files with each

@@ -33,7 +33,7 @@ fn zip(source: &Path, zip: &Path) {
 #[test]
 fn a_zip_with_another_hash_is_refused_before_it_is_extracted() {
     let dir = scratch("hash");
-    let app = bundle(&dir.join("new"), "com.rokartur.vsrustium");
+    let app = bundle(&dir.join("new"), "com.alianama.vsrustium");
     zip(&app, &dir.join("update.zip"));
     let error = verify_download(&dir.join("update.zip"), &"0".repeat(64), &dir, &app).unwrap_err();
     assert!(error.to_string().contains("is not the feed's"), "{error:#}");
@@ -60,28 +60,28 @@ fn a_zip_without_exactly_one_app_is_refused() {
 #[test]
 fn an_ad_hoc_signed_app_verifies_no_update() {
     let dir = scratch("adhoc");
-    let installed = bundle(&dir.join("installed"), "com.rokartur.vsrustium");
-    let candidate = bundle(&dir.join("candidate"), "com.rokartur.vsrustium");
+    let installed = bundle(&dir.join("installed"), "com.alianama.vsrustium");
+    let candidate = bundle(&dir.join("candidate"), "com.alianama.vsrustium");
     let error = verify_signature(&candidate, &installed).unwrap_err();
     assert!(error.to_string().contains("not signed with a Developer ID"), "{error:#}");
 }
 
 #[test]
-fn a_vsrustium_install_accepts_only_its_rscode_successor_from_the_same_team() {
-    let requirement = r#"identifier "com.rokartur.vsrustium" and anchor apple generic and certificate leaf[subject.OU] = TEAM"#;
-    let renamed = accepted_identity("com.rokartur.vsrustium", requirement, "com.rokartur.rscode");
-    assert_eq!(renamed, ("com.rokartur.rscode".to_owned(), r#"identifier "com.rokartur.rscode" and anchor apple generic and certificate leaf[subject.OU] = TEAM"#.to_owned()));
-    let same = ("com.rokartur.vsrustium".to_owned(), requirement.to_owned());
-    assert_eq!(accepted_identity("com.rokartur.vsrustium", requirement, "com.rokartur.vsrustium"), same);
-    assert_eq!(accepted_identity("com.rokartur.vsrustium", requirement, "com.example.other"), same);
-    let rscode = r#"identifier "com.rokartur.rscode" and anchor apple generic"#;
-    assert_eq!(accepted_identity("com.rokartur.rscode", rscode, "com.rokartur.vsrustium"), ("com.rokartur.rscode".to_owned(), rscode.to_owned()));
+fn a_vsrustium_install_accepts_only_its_almac_code_successor_from_the_same_team() {
+    let requirement = r#"identifier "com.alianama.vsrustium" and anchor apple generic and certificate leaf[subject.OU] = TEAM"#;
+    let renamed = accepted_identity("com.alianama.vsrustium", requirement, "com.alianama.almac-code");
+    assert_eq!(renamed, ("com.alianama.almac-code".to_owned(), r#"identifier "com.alianama.almac-code" and anchor apple generic and certificate leaf[subject.OU] = TEAM"#.to_owned()));
+    let same = ("com.alianama.vsrustium".to_owned(), requirement.to_owned());
+    assert_eq!(accepted_identity("com.alianama.vsrustium", requirement, "com.alianama.vsrustium"), same);
+    assert_eq!(accepted_identity("com.alianama.vsrustium", requirement, "com.example.other"), same);
+    let almac_code = r#"identifier "com.alianama.almac-code" and anchor apple generic"#;
+    assert_eq!(accepted_identity("com.alianama.almac-code", almac_code, "com.alianama.vsrustium"), ("com.alianama.almac-code".to_owned(), almac_code.to_owned()));
 }
 
 #[cfg(target_os = "macos")]
 #[test]
 fn the_relaunched_executable_is_the_updated_bundles() {
-    let app = bundle(&scratch("executable"), "com.rokartur.vsrustium");
+    let app = bundle(&scratch("executable"), "com.alianama.vsrustium");
     assert_eq!(bundle_executable(&app).unwrap(), app.join("Contents/MacOS/vsrustium"));
 }
 
